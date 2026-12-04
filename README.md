@@ -68,6 +68,10 @@ python3 -m http.server 8799 --directory dashboard
 
 The dashboard is static HTML/CSS/JS: it fetches `report.json` next to it and renders the board. No build step, no network calls of its own.
 
+## Community alerts (Telegram)
+
+The scout can push alerts to a Telegram community: anyone messages the bot `/start` and receives a ping whenever a token passes the gate with score >= 80. `/latest` shows the current top-5 board. The bot (`scripts/alert_bot.py`, stdlib only) long-polls Telegram, keeps a subscriber list, and broadcasts `pending_alerts.json` written by the scan runner. The bot token lives in `TG_BOT_TOKEN` (env) and is never committed.
+
 ## Time machine
 
 Every scan is archived (last 6 weeks of 4-hourly snapshots in `state/snapshots/`). The dashboard shows a **time machine strip**: score movers between the last two scans (e.g. `Pois +0.2`, `CARDS new (new in latest scan)`), and flags meaningful transitions like a security gate flipping to PASS or smart-money counts changing. Because the agent scans on a schedule, each token accumulates a verifiable history — all from the same traced Coingecko API calls.
