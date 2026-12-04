@@ -1,7 +1,8 @@
 // Long Tail Scout — core scanner engine (Node 22, stdlib only)
 // Pipeline: megafilter -> security gate -> smart money -> momentum -> score
 // Every number is traceable to a Coingecko API call (recorded in the report).
-const KEY = process.env.CG_API_KEY ?? (await import('node:fs')).readFileSync('/home/agentuser/longtail/.cg_api_key', 'utf8').trim();
+const KEY = process.env.CG_API_KEY;
+if (!KEY) throw new Error('Set CG_API_KEY (see .env.example) — no API key is bundled with this repo.');
 const BASE = 'https://pro-api.coingecko.com/api/v3';
 
 let calls = [];
