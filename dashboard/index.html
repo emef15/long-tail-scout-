@@ -39,13 +39,15 @@ footer a{color:#9ae6ff}
   <div class="legend">
     <span><b>score</b> = liquidity 25 + volume 25 + buy/sell flow 20 + security gate 15 + smart money 15</span>
   </div>
+  <div class="legend" id="tm-movers" style="display:none"></div>
   <div class="grid" id="grid"></div>
 </main>
 <footer>
   Data: <a href="https://www.coingecko.com">Coingecko API</a> (onchain megafilter, token info, top holders, top traders, wallet PnL). Full per-call trace in report.json. Built for the Long Tail hackathon.
 </footer>
 <script>
-fetch('report.json').then(r=>r.json()).then(d=>{
+const tmLoad=fetch('tm.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
+const load=()=>Promise.all([tmLoad, fetch('report.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})]).then(([tm,d])=>{
   document.getElementById('gen').textContent='scan '+d.generated_at+' · '+d.results.length+' pools · '+d.api_calls.length+' traced API calls · params '+JSON.stringify(d.params);
   const g=document.getElementById('grid');
   for(const r of d.results){
@@ -70,6 +72,20 @@ fetch('report.json').then(r=>r.json()).then(d=>{
       <div class="trace">trace: <code>/pools/megafilter</code> <code>/tokens/${(r.addr||'').slice(0,8)}…/info</code> <code>/top_holders</code> <code>/top_traders</code> <code>/wallets/…/pnl</code></div>
       <div class="bar"><i style="width:${Math.min(r.score??0,100)}%"></i></div>`;
     g.appendChild(el);
+  }
+  // time machine: movers strip + per-card score trend
+  if (tm) {
+    const mv=document.getElementById('tm-movers');
+    const list=(tm.movers?.movers??[]).filter(m=>m.delta!==null&&m.delta!==0||m.note);
+    if (list.length) {
+      mv.style.display='flex';
+      mv.innerHTML='<span><b>time machine</b> ('+tm.scans_archived+' scans archived · '+(tm.movers.compared?.[0]??'').slice(0,16)+' → '+(tm.movers.compared?.[1]??'').slice(0,16)+' UTC):</span>'+
+        list.slice(0,6).map(m=>{
+          const cls=m.delta>0?'ok':(m.delta<0?'no':'');
+          const dTxt=m.delta===null?'new':(m.delta>0?'+':'')+m.delta;
+          return '<span>'+m.name+' <b class="'+cls+'">'+dTxt+'</b>'+(m.note?' <span class="no">('+m.note+')</span>':'')+'</span>';
+        }).join('');
+    }
   }
 });
 </script>
