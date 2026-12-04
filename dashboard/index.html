@@ -88,6 +88,8 @@ const load=()=>Promise.all([tmLoad, fetch('report.json?v='+Date.now()).then(r=>{
     }
   }
 });
+setTimeout(()=>load(),5000);
+load();
 </script>
 </body>
 </html>
