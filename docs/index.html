@@ -82,9 +82,9 @@ const load=()=>Promise.all([tmLoad, fetch('report.json?v='+Date.now()).then(r=>{
         ${c.gt_score!==undefined?` · GT score <b>${Math.round(c.gt_score)}</b>`:''}
         ${c.top10_excl_lp_pct!==undefined?` · top-10 (excl LP) <b>${c.top10_excl_lp_pct}%</b>`:''}
         ${c.dev_holding_pct!==undefined?` · dev holding <b>${c.dev_holding_pct}%</b>`:''}
-        ${c.mint_authority_revoked!==undefined?` · mint ${c.mint_authority_revoked?'<b class="ok">revoked</b>':'<b class="no">live</b>'}`:''}
-        ${c.freeze_authority_revoked!==undefined?` · freeze ${c.freeze_authority_revoked?'<b class="ok">revoked</b>':'<b class="no">live</b>'}`:''}
+        ${(r.network||'solana')==='solana'?`${c.mint_authority_revoked!==undefined?` · mint ${c.mint_authority_revoked?'<b class="ok">revoked</b>':'<b class="no">live</b>'}`:''}${c.freeze_authority_revoked!==undefined?` · freeze ${c.freeze_authority_revoked?'<b class="ok">revoked</b>':'<b class="no">live</b>'}`:''}`:''}
       </div>
+      ${r.security?.gate_note?`<div class="trace">${r.security.gate_note}</div>`:''}
       <div class="gate">smart money <b>${r.smartMoney?.smart_net_positive??'-'}/${r.smartMoney?.traders_sampled??'-'}</b> (top-5 traders with lifetime PnL &gt;$10k, net-positive on this token)</div>
       <div class="trace">trace: <code>/pools/megafilter</code> <code>/tokens/${(r.addr||'').slice(0,8)}…/info</code> <code>/top_holders</code> <code>/top_traders</code> <code>/wallets/…/pnl</code></div>
       <div class="bar"><i style="width:${Math.min(r.score??0,100)}%"></i></div>`;
