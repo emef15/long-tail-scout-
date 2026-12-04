@@ -45,7 +45,7 @@ footer a{color:#9ae6ff}
   Data: <a href="https://www.coingecko.com">Coingecko API</a> (onchain megafilter, token info, top holders, top traders, wallet PnL). Full per-call trace in report.json. Built for the Long Tail hackathon.
 </footer>
 <script>
-fetch('report.json').then(r=>r.json()).then(d=>{
+const load=()=>fetch('report.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{
   document.getElementById('gen').textContent='scan '+d.generated_at+' · '+d.results.length+' pools · '+d.api_calls.length+' traced API calls · params '+JSON.stringify(d.params);
   const g=document.getElementById('grid');
   for(const r of d.results){
@@ -72,6 +72,7 @@ fetch('report.json').then(r=>r.json()).then(d=>{
     g.appendChild(el);
   }
 });
+setTimeout(()=>load(),5000);
 </script>
 </body>
 </html>
