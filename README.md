@@ -1,0 +1,97 @@
+# Long Tail Scout
+
+An autonomous Solana token scanner for the **Long Tail** hackathon (Coingecko API × Superteam), AI Agents track.
+
+Long Tail Scout finds freshly-launched Solana tokens that are actually worth looking at, and explains **why** — every number in its output is traceable to a specific Coingecko API call. No invented metrics, no black-box scores.
+
+## What it does
+
+Five stages, each one a documented Coingecko endpoint:
+
+| Stage | Endpoint | What it answers |
+|---|---|---|
+| 1. Discovery | `/onchain/pools/megafilter` | Which Solana pools are fresh (≥24h), liquid (≥$50k reserve), traded (≥$100k/24h, ≥500 tx) **and** carry a good GT score? |
+| 2. Security gate | `/onchain/networks/solana/tokens/{addr}/info` | GT score, holder distribution, developer holding %, mint & freeze authority — is the token safe to touch? |
+| 3. Holder concentration | `/onchain/networks/solana/tokens/{addr}/top_holders` | Top-10 ownership **excluding the LP**, so liquidity isn't mistaken for whale concentration |
+| 4. Smart money | `/onchain/networks/solana/tokens/{addr}/top_traders` + `/onchain/wallets/{addr}/pnl` | Are the token's most profitable traders actually good traders (lifetime realised PnL > $10k), and are they net-positive here? |
+| 5. Momentum | megafilter `transactions.h6` | 6h buys vs sells vs unique buyers — is the flow real or churn? |
+
+Output: a 0–100 launch-readiness score, plus the full API trace (path, params, status, timestamp) for every call made.
+
+## Score
+
+```
+score = liquidity (25) + 24h volume (25) + buy/sell flow (20) + security gate (15) + smart money (15)
+```
+
+- **liquidity**: reserve in USD, capped at $250k
+- **volume**: 24h USD volume, capped at $2M
+- **flow**: buys ÷ (buys + sells) over 6h
+- **gate**: 15 points only if every security check passes (GT ≥ 60, top-10 excl-LP ≤ 60%, dev holding ≤ 10%, mint authority revoked, freeze authority revoked)
+- **smart money**: share of the top-5 traders whose wallet shows > $10k lifetime realised PnL and a positive position here
+
+## How Coingecko API is used
+
+Everything. There is no other data source:
+
+- **Discovery** — `/onchain/pools/megafilter` with server-side floors (`reserve_in_usd_min`, `h24_volume_usd_min`, `pool_created_hour_min`, `tx_count_min`, `checks=good_gt_score`) so the scanner never pages through junk.
+- **Security** — `/onchain/networks/solana/tokens/{address}/info` provides `gt_score` with its `gt_score_details` breakdown, `holders.distribution_percentage`, `developer_holding_percentage`, `mint_authority` and `freeze_authority`. All surfaced verbatim in the output.
+- **Concentration** — `/onchain/networks/solana/tokens/{address}/top_holders` returns labelled holders, so the LP row is excluded before the top-10 share is computed.
+- **Smart money** — `/onchain/networks/solana/tokens/{address}/top_traders?sort=realized_pnl_usd_desc` for who won on this token, then `/onchain/wallets/{address}/pnl?networks=solana` to check whether that wallet's lifetime record backs the label.
+- **Attribution** — the dashboard footer and every report attribute data to Coingecko; `report.json` carries the per-call trace, so a reviewer can re-run any single number.
+
+The key is read from the `CG_API_KEY` environment variable (see `.env.example`) and never committed.
+
+## How Solana is used
+
+- Every network is the `solana` id on Coingecko's onchain API — pools, tokens, holders, traders and wallets are all Solana mainnet data.
+- Pools, tokens and mints are Solana addresses (`solana_<address>` ids in the API).
+- The scanner reads Solana-specific safety signals: SPL mint and freeze authority state, LP-holder labels, and pump-style pool creation timing.
+
+## Setup
+
+```bash
+# Node 22+ — no dependencies, uses the built-in fetch
+cp .env.example .env      # then put your Coingecko Demo/Pro key in .env
+export CG_API_KEY=...     # or: set -a; . ./.env; set +a
+
+node src/run.ts           # one scan -> report.json + stdout table
+```
+
+Open the dashboard:
+
+```bash
+cp report.json dashboard/report.json
+python3 -m http.server 8799 --directory dashboard
+# http://localhost:8799
+```
+
+The dashboard is static HTML/CSS/JS: it fetches `report.json` next to it and renders the board. No build step, no network calls of its own.
+
+## Files
+
+```
+src/scanner.ts    discovery -> security -> holders -> smart money -> score, with a traced api() wrapper
+src/run.ts        one scan, writes report.json, prints the board
+dashboard/        index.html (static board) + report.json (the scan it renders)
+```
+
+## Sample output
+
+```
+[90.1] STONK / SOL   | liq $571,787  | vol $10,892,774 | buys/sells 6h 5845/5740 | gate PASS (gt 85, top10 0%) | smart 5/5
+[90.1] TRUMP / USDC  | liq $3,686,307 | vol $4,655,006 | buys/sells 6h 2800/2724 | gate PASS (gt 87, top10 0%) | smart 5/5
+[89.6] CLAUDIA / SOL | liq $486,315  | vol $2,643,342 | buys/sells 6h 1715/1863 | gate PASS (gt 89, top10 0%) | smart 5/5
+```
+
+## Notes & limits
+
+- Discovery is bounded to the top 8 pools per scan to keep the run inside a modest API budget; the pipeline is sequential and deterministic.
+- A wallet PnL call that fails never kills a scan — the trader is simply not counted as smart money.
+- Scores are a triage aid, not investment advice. The security gate encodes objective on-chain facts; the weighting is a product choice, stated openly above.
+
+## License
+
+MIT
+
+Data: [Coingecko API](https://www.coingecko.com/en/api) — onchain data for Solana.

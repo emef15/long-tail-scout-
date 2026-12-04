@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Long Tail Scout — Solana token scanner</title>
+<style>
+:root{--bg:#0b0f14;--card:#121922;--line:#1e2836;--fg:#e8eef6;--mut:#8fa1b8;--grn:#7ee08a;--red:#ef8a8a;--amb:#f0c674}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 ui-sans-serif,system-ui}
+header{padding:28px 20px 8px;max-width:1060px;margin:0 auto}
+h1{margin:0;font-size:26px}h1 span{color:var(--grn)}
+.sub{color:var(--mut);font-size:13px;margin-top:6px}
+main{max-width:1060px;margin:0 auto;padding:16px 20px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(480px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.name{font-weight:700;font-size:17px}
+.score{font:700 22px/1 ui-monospace;color:var(--grn)}
+.row{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;color:var(--mut);font-size:13px}
+.row b{color:var(--fg);font-weight:600}
+.gate{margin-top:10px;font-size:13px}
+.gate .ok{color:var(--grn)}.gate .no{color:var(--red)}
+.trace{margin-top:10px;font-size:12px;color:var(--mut)}
+.trace code{background:#0d131b;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+.bar{height:6px;background:#0d131b;border-radius:3px;margin-top:12px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#3f8f56,#7ee08a)}
+footer{max-width:1060px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-size:12px}
+footer a{color:#9ae6ff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 20px;font-size:12.5px;color:var(--mut)}
+.legend b{color:var(--fg)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Long Tail <span>Scout</span> — Solana token scanner</h1>
+  <div class="sub" id="gen">scanning…</div>
+</header>
+<main>
+  <div class="legend">
+    <span><b>score</b> = liquidity 25 + volume 25 + buy/sell flow 20 + security gate 15 + smart money 15</span>
+  </div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer>
+  Data: <a href="https://www.coingecko.com">Coingecko API</a> (onchain megafilter, token info, top holders, top traders, wallet PnL). Full per-call trace in report.json. Built for the Long Tail hackathon.
+</footer>
+<script>
+fetch('report.json').then(r=>r.json()).then(d=>{
+  document.getElementById('gen').textContent='scan '+d.generated_at+' · '+d.results.length+' pools · '+d.api_calls.length+' traced API calls · params '+JSON.stringify(d.params);
+  const g=document.getElementById('grid');
+  for(const r of d.results){
+    const c=r.security?.checks||{};const el=document.createElement('div');el.className='card';
+    const gOk=r.security?.pass;
+    el.innerHTML=`
+      <div class="top"><div class="name">${r.name??''}</div><div class="score">${r.score??'ERR'}</div></div>
+      <div class="row">
+        <span>liquidity <b>$${Math.round(r.reserve).toLocaleString()}</b></span>
+        <span>24h vol <b>$${Math.round(r.vol24h).toLocaleString()}</b></span>
+        <span>6h buys/sells <b>${r.buys6h}/${r.sells6h}</b></span>
+        <span>buyers <b>${r.buyers6h}</b></span>
+      </div>
+      <div class="gate">${gOk!==undefined?(gOk?'<span class="ok">✔ security gate PASS</span>':'<span class="no">✘ gate failed</span>'):''}
+        ${c.gt_score!==undefined?` · GT score <b>${Math.round(c.gt_score)}</b>`:''}
+        ${c.top10_excl_lp_pct!==undefined?` · top-10 (excl LP) <b>${c.top10_excl_lp_pct}%</b>`:''}
+        ${c.dev_holding_pct!==undefined?` · dev holding <b>${c.dev_holding_pct}%</b>`:''}
+        ${c.mint_authority_revoked!==undefined?` · mint ${c.mint_authority_revoked?'<b class="ok">revoked</b>':'<b class="no">live</b>'}`:''}
+        ${c.freeze_authority_revoked!==undefined?` · freeze ${c.freeze_authority_revoked?'<b class="ok">revoked</b>':'<b class="no">live</b>'}`:''}
+      </div>
+      <div class="gate">smart money <b>${r.smartMoney?.smart_net_positive??'-'}/${r.smartMoney?.traders_sampled??'-'}</b> (top-5 traders with lifetime PnL &gt;$10k, net-positive on this token)</div>
+      <div class="trace">trace: <code>/pools/megafilter</code> <code>/tokens/${(r.addr||'').slice(0,8)}…/info</code> <code>/top_holders</code> <code>/top_traders</code> <code>/wallets/…/pnl</code></div>
+      <div class="bar"><i style="width:${Math.min(r.score??0,100)}%"></i></div>`;
+    g.appendChild(el);
+  }
+});
+</script>
+</body>
+</html>
