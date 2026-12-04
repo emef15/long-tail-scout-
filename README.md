@@ -68,6 +68,18 @@ python3 -m http.server 8799 --directory dashboard
 
 The dashboard is static HTML/CSS/JS: it fetches `report.json` next to it and renders the board. No build step, no network calls of its own.
 
+## Alerts
+
+After every scan the engine evaluates the board: any token that passed the security gate with a score >= 80 and was never alerted before becomes an alert. Alerts are recorded with their full Coingecko trace in `pending_alerts.json`, and the pool ids are remembered in `state/alerted.json` so nothing is sent twice.
+
+Run a scan + alert check:
+
+```bash
+node src/run_alerts.ts
+```
+
+The Telegram delivery of these alerts runs outside the repo (environment-specific), keeping the scanner itself free of any credentials.
+
 ## Files
 
 ```
