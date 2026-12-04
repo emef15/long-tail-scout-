@@ -35,28 +35,96 @@ def save(path, obj):
 def handle_update(u, subs):
     msg = u.get('message') or u.get('channel_post') or {}
     chat_id = str(msg.get('chat', {}).get('id', ''))
-    text = (msg.get('text') or '').strip().lower()
+    text = (msg.get('text') or '').strip()
+    low = text.lower()
     if not chat_id: return
-    if text.startswith('/start') or text.startswith('/subscribe'):
+    if low.startswith('/start') or low.startswith('/subscribe'):
         if chat_id not in subs:
             subs[chat_id] = {'joined': msg.get('date'), 'name': msg.get('chat', {}).get('title') or msg.get('from', {}).get('first_name', '')}
             save(SUBS_FILE, subs)
             api('sendMessage', chat_id=chat_id, text=(
-                "✅ Subscribed to Long Tail Scout alerts.\n"
-                "You'll get a ping whenever a fresh Solana token passes the security gate with score >= 80.\n"
-                "Live board: https://emef15.github.io/long-tail-scout-/\n"
-                "Data: Coingecko API · /unsubscribe to stop"))
+                "🔍 Long Tail Scout\n"
+                "Autonomous scanner for freshly-launched Solana tokens.\n\n"
+                "✅ Subscribed — you'll get a ping whenever a token passes the security gate with score >= 80.\n\n"
+                "Commands:\n"
+                "/latest — current top-5 board\n"
+                "/movers — biggest score changes between scans\n"
+                "/score <name> — full breakdown for one token\n"
+                "/how — how the score works\n"
+                "/about — links & data source\n"
+                "/unsubscribe — stop alerts"))
             print(f"[bot] +subscriber {chat_id}")
-    elif text.startswith('/unsubscribe'):
+        else:
+            api('sendMessage', chat_id=chat_id, text="Already subscribed ✅ /latest for the current board.")
+    elif low.startswith('/unsubscribe'):
         subs.pop(chat_id, None)
         save(SUBS_FILE, subs)
         api('sendMessage', chat_id=chat_id, text="Unsubscribed. 🖖")
         print(f"[bot] -subscriber {chat_id}")
-    elif text.startswith('/latest'):
+    elif low.startswith('/latest'):
         r = load(ROOT / 'report.json', {})
         results = (r.get('results') or [])[:5]
-        lines = [f"[{x.get('score','-')}] {x['name']} — gate {'PASS' if x.get('security',{}).get('pass') else 'FAIL'}" for x in results]
-        api('sendMessage', chat_id=chat_id, text="Latest scan:\n" + "\n".join(lines))
+        if not results:
+            api('sendMessage', chat_id=chat_id, text="No scan yet."); return
+        gen = r.get('generated_at', '')[:16].replace('T', ' ')
+        lines = [f"[{x.get('score','-')}] {x['name']} — gate {'PASS' if x.get('security',{}).get('pass') else 'FAIL'} · smart {x.get('smartMoney',{}).get('smart_net_positive','-')}/{x.get('smartMoney',{}).get('traders_sampled','-')}\nCA: `{x.get('addr','')}`" for x in results]
+        api('sendMessage', chat_id=chat_id, parse_mode='Markdown', text=f"Latest scan ({gen} UTC) — tap CA to copy:\n" + "\n\n".join(lines))
+    elif low.startswith('/movers'):
+        tm = load(ROOT / 'tm.json', {})
+        mv = (tm.get('movers') or {}).get('movers') or []
+        comp = (tm.get('movers') or {}).get('compared') or []
+        interesting = [m for m in mv if (m.get('delta') not in (None, 0)) or m.get('note')][:6]
+        if not interesting:
+            api('sendMessage', chat_id=chat_id, text="No movements yet — need at least 2 archived scans."); return
+        lines = []
+        for m in interesting:
+            d = m.get('delta')
+            dtxt = 'new' if d is None else (f"{d:+.1f}" if isinstance(d,(int,float)) else str(d))
+            note = f" ({m['note']})" if m.get('note') else ''
+            lines.append(f"{m['name']}: {m.get('prevScore','—')} → {m.get('score','-')} ({dtxt}){note}")
+        head = f"Time machine ({len(tm.get('scans_archived',[]))if isinstance(tm.get('scans_archived'),list) else tm.get('scans_archived',0)} scans archived"
+        if comp: head += f" · {comp[0][11:16]} → {comp[1][11:16]} UTC"
+        api('sendMessage', chat_id=chat_id, text=head + "):\n" + "\n".join(lines))
+    elif low.startswith('/score') or low.startswith('/ca'):
+        # /ca <name or address> — find token by name OR by contract address
+        q = text.split(' ', 1)[1].strip().lower() if ' ' in text else ''
+        if not q:
+            api('sendMessage', chat_id=chat_id, text="Usage: /score <name> or /ca <contract address>"); return
+        r = load(ROOT / 'report.json', {})
+        hits = [x for x in (r.get('results') or []) if q in (x.get('name') or '').lower() or q in (x.get('addr') or '').lower()]
+        if not hits:
+            api('sendMessage', chat_id=chat_id, text=f"No token matching '{q}' in the latest scan. Try /latest for names."); return
+        x = hits[0]
+        c = (x.get('security') or {}).get('checks') or {}
+        sm = x.get('smartMoney') or {}
+        api('sendMessage', chat_id=chat_id, parse_mode='Markdown', text=(
+            f"{x['name']} — score {x.get('score','-')}/100\n"
+            f"CA: `{x.get('addr','')}`\n\n"
+            f"liquidity ${round(x.get('reserve',0)):,} · 24h vol ${round(x.get('vol24h',0)):,}\n"
+            f"6h buys/sells {x.get('buys6h','-')}/{x.get('sells6h','-')} · buyers {x.get('buyers6h','-')}\n\n"
+            f"Security gate: {'PASS ✅' if (x.get('security') or {}).get('pass') else 'FAIL ❌'}\n"
+            f"GT score {c.get('gt_score','-')} · top-10 excl LP {c.get('top10_excl_lp_pct','-')}% · dev {c.get('dev_holding_pct','-')}%\n"
+            f"mint {'revoked ✅' if c.get('mint_authority_revoked') else 'LIVE ⚠️'} · freeze {'revoked ✅' if c.get('freeze_authority_revoked') else 'LIVE ⚠️'}\n\n"
+            f"Smart money {sm.get('smart_net_positive','-')}/{sm.get('traders_sampled','-')} (top traders w/ lifetime PnL >$10k, net-positive)\n\n"
+            f"Every number traced to Coingecko API calls — full trace in report.json."))
+    elif low.startswith('/how'):
+        api('sendMessage', chat_id=chat_id, text=(
+            "How the score works (0–100):\n\n"
+            "• liquidity 25 — USD reserve, capped at $250k\n"
+            "• volume 25 — 24h USD volume, capped at $2M\n"
+            "• flow 20 — 6h buys ÷ (buys+sells)\n"
+            "• security gate 15 — GT score ≥60, top-10 holders excl LP ≤60%, dev ≤10%, mint & freeze revoked\n"
+            "• smart money 15 — share of top-5 traders with lifetime PnL >$10k, net-positive here\n\n"
+            "All inputs come from Coingecko API calls (megafilter, token info, top holders, top traders, wallet PnL). No invented metrics."))
+    elif low.startswith('/about'):
+        api('sendMessage', chat_id=chat_id, text=(
+            "Long Tail Scout — built for the @superteam × @Coingecko Long Tail hackathon (AI Agents track).\n\n"
+            "Live dashboard: https://emef15.github.io/long-tail-scout-/\n"
+            "Source code: https://github.com/emef15/long-tail-scout-\n\n"
+            "Data: Coingecko API (onchain). Every number in every alert is traceable to a recorded API call."))
+    elif low.startswith('/help'):
+        api('sendMessage', chat_id=chat_id, text=(
+            "Commands:\n/latest — top-5 board\n/movers — score changes between scans\n/score <name> — token breakdown\n/how — how the score works\n/about — links\n/unsubscribe — stop alerts"))
 
 def broadcast(subs):
     alerts = load(ALERTS_FILE, {})
@@ -69,7 +137,7 @@ def broadcast(subs):
     n = 0
     for chat_id in list(subs):
         try:
-            api('sendMessage', chat_id=chat_id, text=text)
+            api('sendMessage', chat_id=chat_id, parse_mode='Markdown', text=text)
             n += 1
         except Exception as e:
             print(f"[bot] send fail {chat_id}: {e}")

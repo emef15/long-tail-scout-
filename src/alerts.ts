@@ -41,6 +41,7 @@ export function formatAlert(a) {
   const c = a.security.checks;
   return [
     `🚨 ${a.name} — score ${a.score}`,
+    `CA: ${a.addr}`,
     `liq $${Math.round(a.reserve).toLocaleString('en-US')} | vol24h $${Math.round(a.vol24h).toLocaleString('en-US')}`,
     `gate PASS (GT ${c.gt_score}, top10 excl LP ${c.top10_excl_lp_pct}%, dev ${c.dev_holding_pct}%, mint/freeze revoked)`,
     `smart money ${a.smartMoney.smart_net_positive}/${a.smartMoney.traders_sampled} | buys/sells 6h ${a.buys6h}/${a.sells6h}`,
