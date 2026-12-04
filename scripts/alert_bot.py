@@ -61,13 +61,30 @@ def handle_update(u, subs):
         save(SUBS_FILE, subs)
         api('sendMessage', chat_id=chat_id, text="Unsubscribed. 🖖")
         print(f"[bot] -subscriber {chat_id}")
+    elif low.startswith('/network'):
+        r = load(ROOT / 'report.json', {})
+        nets = sorted({(x.get('network') or 'solana') for x in (r.get('results') or [])})
+        q = text.split(' ', 1)[1].strip().lower() if ' ' in text else ''
+        if not q:
+            counts = {}
+            for x in (r.get('results') or []):
+                counts[x.get('network') or 'solana'] = counts.get(x.get('network') or 'solana', 0) + 1
+            lines = [f"• {k.upper()}: {v} token(s)" for k, v in sorted(counts.items(), key=lambda kv: -kv[1])]
+            api('sendMessage', chat_id=chat_id, text="Networks in the latest scan:\n" + "\n".join(lines) +
+                "\n\nUse /network <name> to see the top of one chain, e.g. /network base"); return
+        if q not in nets:
+            api('sendMessage', chat_id=chat_id, text=f"'{q}' not in the latest scan (have: {', '.join(nets)})."); return
+        results = [x for x in (r.get('results') or []) if (x.get('network') or 'solana') == q][:5]
+        gen = r.get('generated_at', '')[:16].replace('T', ' ')
+        lines = [f"[{x.get('score','-')}] {x['name']} — gate {'PASS' if x.get('security',{}).get('pass') else 'FAIL'}\nCA: `{x.get('addr','')}`" for x in results]
+        api('sendMessage', chat_id=chat_id, parse_mode='Markdown', text=f"{q.upper()} top-5 ({gen} UTC):\n" + "\n\n".join(lines))
     elif low.startswith('/latest'):
         r = load(ROOT / 'report.json', {})
         results = (r.get('results') or [])[:5]
         if not results:
             api('sendMessage', chat_id=chat_id, text="No scan yet."); return
         gen = r.get('generated_at', '')[:16].replace('T', ' ')
-        lines = [f"[{x.get('score','-')}] {x['name']} — gate {'PASS' if x.get('security',{}).get('pass') else 'FAIL'} · smart {x.get('smartMoney',{}).get('smart_net_positive','-')}/{x.get('smartMoney',{}).get('traders_sampled','-')}\nCA: `{x.get('addr','')}`" for x in results]
+        lines = [f"[{x.get('score','-')}] {x['name']} · {(x.get('network') or 'solana').upper()} — gate {'PASS' if x.get('security',{}).get('pass') else 'FAIL'} · smart {x.get('smartMoney',{}).get('smart_net_positive','-')}/{x.get('smartMoney',{}).get('traders_sampled','-')}\nCA: `{x.get('addr','')}`" for x in results]
         api('sendMessage', chat_id=chat_id, parse_mode='Markdown', text=f"Latest scan ({gen} UTC) — tap CA to copy:\n" + "\n\n".join(lines))
     elif low.startswith('/movers'):
         tm = load(ROOT / 'tm.json', {})
@@ -98,7 +115,7 @@ def handle_update(u, subs):
         c = (x.get('security') or {}).get('checks') or {}
         sm = x.get('smartMoney') or {}
         api('sendMessage', chat_id=chat_id, parse_mode='Markdown', text=(
-            f"{x['name']} — score {x.get('score','-')}/100\n"
+            f"{x['name']} ({(x.get('network') or 'solana').upper()}) — score {x.get('score','-')}/100\n"
             f"CA: `{x.get('addr','')}`\n\n"
             f"liquidity ${round(x.get('reserve',0)):,} · 24h vol ${round(x.get('vol24h',0)):,}\n"
             f"6h buys/sells {x.get('buys6h','-')}/{x.get('sells6h','-')} · buyers {x.get('buyers6h','-')}\n\n"

@@ -28,6 +28,14 @@ footer{max-width:1060px;margin:0 auto;padding:0 20px 30px;color:var(--mut);font-
 footer a{color:#9ae6ff}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0 20px;font-size:12.5px;color:var(--mut)}
 .legend b{color:var(--fg)}
+.netbadge{display:inline-block;font:700 10px/1 ui-monospace;background:#1b2637;border:1px solid var(--line);border-radius:4px;padding:3px 6px;margin-left:6px;vertical-align:middle;color:var(--mut)}
+.netbadge[data-net=solana]{color:#9ae6ff;border-color:#2c4a6e}
+.netbadge[data-net=base]{color:#7ee08a;border-color:#2c5e3a}
+.netbadge[data-net=bsc]{color:#f0c674;border-color:#5e522c}
+.netfilter{display:flex;gap:8px;margin-bottom:10px}
+.netfilter button{background:#121922;border:1px solid var(--line);color:var(--mut);border-radius:6px;padding:5px 12px;font:600 12.5px ui-sans-serif;cursor:pointer}
+.netfilter button.on{color:var(--fg);border-color:#3f8f56;background:#16211d}
+.ca{cursor:pointer}
 </style>
 </head>
 <body>
@@ -39,6 +47,7 @@ footer a{color:#9ae6ff}
   <div class="legend">
     <span><b>score</b> = liquidity 25 + volume 25 + buy/sell flow 20 + security gate 15 + smart money 15</span>
   </div>
+  <div class="netfilter" id="netfilter"></div>
   <div class="legend" id="tm-movers" style="display:none"></div>
   <div class="grid" id="grid"></div>
 </main>
@@ -48,18 +57,26 @@ footer a{color:#9ae6ff}
 <script>
 const tmLoad=fetch('tm.json?v='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null);
 const load=()=>Promise.all([tmLoad, fetch('report.json?v='+Date.now()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})]).then(([tm,d])=>{
-  document.getElementById('gen').textContent='scan '+d.generated_at+' · '+d.results.length+' pools · '+d.api_calls.length+' traced API calls · params '+JSON.stringify(d.params);
+  document.getElementById('gen').textContent='scan '+d.generated_at+' · '+d.results.length+' pools · '+(d.networks||['solana']).join('+').toUpperCase()+' · '+d.api_calls.length+' traced API calls';
+  let filter=(()=>{try{return localStorage.getItem('scout_net')||'all'}catch(e){return 'all'}})();
+  const nf=document.getElementById('netfilter');
+  const nets=[...new Set((d.results||[]).map(r=>r.network||'solana'))];
+  const drawFilter=()=>{ nf.innerHTML=''; for(const n of ['all',...nets]){
+    const b=document.createElement('button'); b.textContent=n==='all'?'ALL NETWORKS':n.toUpperCase(); if(n===filter)b.className='on';
+    b.onclick=()=>{filter=n;try{localStorage.setItem('scout_net',n)}catch(e){};drawFilter();render()}; nf.appendChild(b); } };
   const g=document.getElementById('grid');
+  const render=()=>{ g.innerHTML='';
   for(const r of d.results){
+    if(filter!=='all'&&(r.network||'solana')!==filter) continue;
     const c=r.security?.checks||{};const el=document.createElement('div');el.className='card';
     const gOk=r.security?.pass;
     el.innerHTML=`
-      <div class="top"><div class="name">${r.name??''}</div><div class="score">${r.score??'ERR'}</div></div>
+      <div class="top"><div class="name">${r.name??''} <span class="netbadge" data-net="${r.network||'solana'}">${(r.network||'solana').toUpperCase()}</span></div><div class="score">${r.score??'ERR'}</div></div>
       <div class="row">
+        <span>CA <b class="ca" title="click to copy" onclick="navigator.clipboard.writeText('${r.addr||''}');this.textContent='copied ✓';setTimeout(()=>this.textContent='${(r.addr||'').slice(0,10)}…',1500)">${(r.addr||'').slice(0,10)}…</b></span>
         <span>liquidity <b>$${Math.round(r.reserve).toLocaleString()}</b></span>
         <span>24h vol <b>$${Math.round(r.vol24h).toLocaleString()}</b></span>
         <span>6h buys/sells <b>${r.buys6h}/${r.sells6h}</b></span>
-        <span>buyers <b>${r.buyers6h}</b></span>
       </div>
       <div class="gate">${gOk!==undefined?(gOk?'<span class="ok">✔ security gate PASS</span>':'<span class="no">✘ gate failed</span>'):''}
         ${c.gt_score!==undefined?` · GT score <b>${Math.round(c.gt_score)}</b>`:''}
@@ -72,7 +89,8 @@ const load=()=>Promise.all([tmLoad, fetch('report.json?v='+Date.now()).then(r=>{
       <div class="trace">trace: <code>/pools/megafilter</code> <code>/tokens/${(r.addr||'').slice(0,8)}…/info</code> <code>/top_holders</code> <code>/top_traders</code> <code>/wallets/…/pnl</code></div>
       <div class="bar"><i style="width:${Math.min(r.score??0,100)}%"></i></div>`;
     g.appendChild(el);
-  }
+  }};
+  drawFilter(); render();
   // time machine: movers strip + per-card score trend
   if (tm) {
     const mv=document.getElementById('tm-movers');

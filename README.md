@@ -42,11 +42,12 @@ Everything. There is no other data source:
 
 The key is read from the `CG_API_KEY` environment variable (see `.env.example`) and never committed.
 
-## How Solana is used
+## How Solana & other chains are used
 
-- Every network is the `solana` id on Coingecko's onchain API — pools, tokens, holders, traders and wallets are all Solana mainnet data.
-- Pools, tokens and mints are Solana addresses (`solana_<address>` ids in the API).
-- The scanner reads Solana-specific safety signals: SPL mint and freeze authority state, LP-holder labels, and pump-style pool creation timing.
+- **Solana is the primary network**: the security gate uses Solana-specific SPL safety signals (mint & freeze authority state, developer holding %, LP-holder labels) that EVM chains don't expose.
+- Multi-chain is built in: the scanner runs `solana,base,bsc` through the same megafilter (env `SCOUT_NETWORKS` to change), and every token carries its network id — dashboard has per-chain badges + filters, the bot has `/network <chain>`.
+- On EVM chains the gate adapts honestly: GT score + holder concentration (authority fields don't exist there), and each card notes this so no check is silently skipped.
+- Wallet PnL and top traders are queried per network, so smart money on Base is measured against Base wallets.
 
 ## Setup
 
