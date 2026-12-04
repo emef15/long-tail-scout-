@@ -71,7 +71,9 @@ The dashboard is static HTML/CSS/JS: it fetches `report.json` next to it and ren
 
 ## Community alerts (Telegram)
 
-The scout can push alerts to a Telegram community: anyone messages the bot `/start` and receives a ping whenever a token passes the gate with score >= 80. `/latest` shows the current top-5 board. The bot (`scripts/alert_bot.py`, stdlib only) long-polls Telegram, keeps a subscriber list, and broadcasts `pending_alerts.json` written by the scan runner. The bot token lives in `TG_BOT_TOKEN` (env) and is never committed.
+**Try it live: [@Scanerscout_bot](https://t.me/Scanerscout_bot)** — send `/start` to subscribe, `/latest` for the current board (with CA, tap-to-copy), `/network base` for a per-chain view, `/ca <address>` for a token breakdown.
+
+The bot (`scripts/alert_bot.py`, stdlib only) long-polls Telegram, keeps a subscriber list, and broadcasts `pending_alerts.json` written by the scan runner. It answers `/latest`, `/network`, `/movers`, `/ca`, `/how`, `/about`. A watchdog script (`scripts/bot_guard.sh`) restarts it if it dies. To run your own: create a bot with @BotFather and set `TG_BOT_TOKEN` (env) — never committed.
 
 ## Time machine
 
