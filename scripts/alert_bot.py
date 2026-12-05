@@ -135,7 +135,7 @@ def handle_update(u, subs):
             "All inputs come from Coingecko API calls (megafilter, token info, top holders, top traders, wallet PnL). No invented metrics."))
     elif low.startswith('/about'):
         api('sendMessage', chat_id=chat_id, text=(
-            "Long Tail Scout — built for the @superteam × @Coingecko Long Tail hackathon (AI Agents track).\n\n"
+            "Long Tail Scout — Solana-first multi-chain token scanner, built for the @superteam × @Coingecko Long Tail hackathon (AI Agents track).\n\n"
             "Live dashboard: https://emef15.github.io/long-tail-scout-/\n"
             "Source code: https://github.com/emef15/long-tail-scout-\n\n"
             "Data: Coingecko API (onchain). Every number in every alert is traceable to a recorded API call."))

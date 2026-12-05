@@ -1,8 +1,8 @@
-# Long Tail Scout
+# Long Tail Scout — Solana-first multi-chain token scanner
 
-An autonomous Solana token scanner for the **Long Tail** hackathon (Coingecko API × Superteam), AI Agents track.
+An autonomous fresh-token scanner for the **Long Tail** hackathon (Coingecko API × Superteam), AI Agents track. Solana is the primary network, with Base and BSC covered by the same pipeline.
 
-Long Tail Scout finds freshly-launched Solana tokens that are actually worth looking at, and explains **why** — every number in its output is traceable to a specific Coingecko API call. No invented metrics, no black-box scores.
+Long Tail Scout finds freshly-launched tokens that are actually worth looking at, and explains **why** — every number in its output is traceable to a specific Coingecko API call. No invented metrics, no black-box scores.
 
 ## What it does
 
