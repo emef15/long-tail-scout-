@@ -71,7 +71,8 @@ const load=()=>Promise.all([tmLoad, fetch('report.json?v='+Date.now()).then(r=>{
     const c=r.security?.checks||{};const el=document.createElement('div');el.className='card';
     const gOk=r.security?.pass;
     el.innerHTML=`
-      <div class="top"><div class="name">${r.name??''} <span class="netbadge" data-net="${r.network||'solana'}">${(r.network||'solana').toUpperCase()}</span></div><div class="score">${r.score??'ERR'}</div></div>
+      <div class="top"><div class="name">${r.name??''} <span class="netbadge" data-net="${r.network||'solana'}">${(r.network||'solana').toUpperCase()}</span></div><div class="score">${r.score??'N/A'}</div></div>
+      ${r.error?`<div class="trace">API data unavailable for this token (${String(r.error).slice(0,60)}) — skipped from scoring, see report.json for the failed call.</div>`:''}
       <div class="row">
         <span>CA <b class="ca" title="click to copy" onclick="navigator.clipboard.writeText('${r.addr||''}');this.textContent='copied ✓';setTimeout(()=>this.textContent='${(r.addr||'').slice(0,10)}…',1500)">${(r.addr||'').slice(0,10)}…</b></span>
         <span>liquidity <b>$${Math.round(r.reserve).toLocaleString()}</b></span>
