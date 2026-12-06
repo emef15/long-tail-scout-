@@ -55,6 +55,7 @@ export function formatAlert(a) {
     `🛡️ Gate PASS: GT ${Math.round(c.gt_score)} · top10 ${c.top10_excl_lp_pct}% · dev ${c.dev_holding_pct}% · mint/freeze revoked`,
     ``,
     `📍 CA: \`${a.addr}\``,
-    `🔎 [DexScreener](https://dexscreener.com/${dex}/${a.addr}) | 🌐 [Live Board](https://emef15.github.io/long-tail-scout-/) | 🤖 /score ${a.name.split(' / ')[0].toLowerCase().replace(/[^a-z0-9]/g, '')}`,
+    `🔎 [DexScreener](https://dexscreener.com/${dex}/${a.addr}) | 🌐 [Live Board](https://emef15.github.io/long-tail-scout-/)`,
+    `📊 Data: Coingecko API — every number traceable (full trace in report.json)`,
   ].join('\n');
 }
