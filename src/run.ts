@@ -1,9 +1,12 @@
 // Long Tail Scout — CLI runner: one scan, report to stdout + report.json
 import { writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { scanOnce } from './scanner.ts';
 
 const report = await scanOnce();
-writeFileSync('/home/agentuser/longtail/scout/report.json', JSON.stringify(report, null, 1));
+// resolve report.json relative to this file's repo root — works on any machine
+const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+writeFileSync(`${repoRoot}report.json`, JSON.stringify(report, null, 1));
 console.log(`scan ${report.generated_at}: ${report.results.length} pools scanned, ${report.api_calls.length} api calls traced\n`);
 for (const r of report.results) {
   const g = r.security?.checks;

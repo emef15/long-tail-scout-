@@ -28,7 +28,7 @@ async function discover() {
   const d = await api('/onchain/pools/megafilter', {
     networks: NETWORKS.join(','), reserve_in_usd_min: P.minReserve, h24_volume_usd_min: P.minVol,
     pool_created_hour_min: P.minAgeH, tx_count_min: P.minTx, checks: 'good_gt_score',
-    sort: 'h6_trending', include: 'base_token',
+    sort: 'pool_created_at_desc', include: 'base_token',
   });
   return (d ?? []).map((p) => {
     const a = p.attributes, tok = p.relationships?.base_token?.data?.id ?? '';
@@ -36,8 +36,16 @@ async function discover() {
     return { pool: p.id, network: net, addr: tok.replace(new RegExp('^' + net + '_'), ''), name: a.name, created: a.pool_created_at,
       reserve: n(a.reserve_in_usd), vol24h: n(a.volume_usd?.h24), buys6h: n(a.transactions?.h6?.buys),
       sells6h: n(a.transactions?.h6?.sells), buyers6h: n(a.transactions?.h6?.buyers) };
+  })
+  // keep the board honest: only pools inside the fresh window, no blue-chip majors
+  .filter((s: any) => {
+    const ageH = s.created ? (Date.now() - Date.parse(s.created)) / 36e5 : Infinity;
+    const base = s.name.split(' / ')[0].toUpperCase();
+    return ageH <= P.maxAgeH && !MAJORS.has(base);
   });
 }
+
+const MAJORS = new Set(['SOL', 'WSOL', 'WETH', 'ETH', 'USDC', 'USDT', 'WBTC', 'CBBTC', 'DAI', 'WBNB', 'BNB']);
 
 // 2) security gate — per-network. Solana has mint/freeze authority + dev holding;
 // EVM chains (base, bsc, ...) don't expose those fields, so the gate relies on
@@ -47,7 +55,7 @@ async function security(addr, network) {
   const gt = info.gt_score;
   const dist = info.holders?.distribution_percentage ?? {};
   const holders = await api(`/onchain/networks/${network}/tokens/${addr}/top_holders`, { holders: 20 });
-  const hs = holders?.holders ?? [];
+  const hs = holders?.attributes?.holders ?? [];
   const nonLP = hs.filter((x) => x.label !== 'LP');
   const top10 = nonLP.slice(0, 10).reduce((s, x) => s + n(x.percentage), 0);
   const checks = { gt_score: gt, top10_excl_lp_pct: Math.round(top10 * 10) / 10,
