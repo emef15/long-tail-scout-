@@ -25,12 +25,20 @@ const P = { minReserve: 50000, minVol: 100000, minAgeH: 24, maxAgeH: 72, minTx: 
 
 // 1) discovery: fresh pools with liquidity + volume + activity + GT score
 async function discover() {
-  const d = await api('/onchain/pools/megafilter', {
-    networks: NETWORKS.join(','), reserve_in_usd_min: P.minReserve, h24_volume_usd_min: P.minVol,
-    pool_created_hour_min: P.minAgeH, tx_count_min: P.minTx, checks: 'good_gt_score',
-    sort: 'pool_created_at_desc', include: 'base_token',
-  });
-  return (d ?? []).map((p) => {
+  const seen = new Set<string>();
+  const all: any[] = [];
+  // fetch several pages sorted by newest so fresh pools on every chain get a chance
+  for (let page = 1; page <= 3; page++) {
+    const d = await api('/onchain/pools/megafilter', {
+      networks: NETWORKS.join(','), reserve_in_usd_min: P.minReserve, h24_volume_usd_min: P.minVol,
+      pool_created_hour_min: P.minAgeH, tx_count_min: P.minTx, checks: 'good_gt_score',
+      sort: 'pool_created_at_desc', include: 'base_token', page: String(page),
+    });
+    for (const p of d ?? []) {
+      if (!seen.has(p.id)) { seen.add(p.id); all.push(p); }
+    }
+  }
+  return all.map((p) => {
     const a = p.attributes, tok = p.relationships?.base_token?.data?.id ?? '';
     const net = (p.relationships?.network?.data?.id ?? 'solana');
     return { pool: p.id, network: net, addr: tok.replace(new RegExp('^' + net + '_'), ''), name: a.name, created: a.pool_created_at,
@@ -42,6 +50,11 @@ async function discover() {
     const ageH = s.created ? (Date.now() - Date.parse(s.created)) / 36e5 : Infinity;
     const base = s.name.split(' / ')[0].toUpperCase();
     return ageH <= P.maxAgeH && !MAJORS.has(base);
+  })
+  // Solana-first: solana pools ranked ahead of EVM chains
+  .sort((a: any, b: any) => {
+    const na = a.network === 'solana' ? 0 : 1, nb = b.network === 'solana' ? 0 : 1;
+    return na - nb || Date.parse(b.created) - Date.parse(a.created);
   });
 }
 
