@@ -12,7 +12,7 @@ import { dirname } from 'node:path';
 
 export const ALERT_SCORE = 80;
 
-const STATE_FILE = process.env.SCOUT_STATE_FILE ?? '/home/agentuser/longtail/scout/state/alerted.json';
+const STATE_FILE = process.env.SCOUT_STATE_FILE ?? new URL('../state/alerted.json', import.meta.url).pathname;
 
 export function loadSeen(file = STATE_FILE) {
   try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return { alerted: [], at: null }; }
@@ -44,10 +44,18 @@ export function formatAlert(a) {
   const filled = Math.max(0, Math.min(10, Math.round((a.score ?? 0) / 10)));
   const bar = '🟢'.repeat(filled) + (filled < 10 ? '⚪'.repeat(10 - filled) : '');
   const dex = net === 'SOLANA' ? 'solana' : (net === 'BASE' ? 'base' : 'bsc');
+  // token age with color: 🟢 <24h · 🟡 24-48h · 🟠 48-72h
+  const ageH = a.created ? (Date.now() - Date.parse(a.created)) / 36e5 : null;
+  const ageDot = ageH === null ? '⚪' : (ageH < 24 ? '🟢' : ageH < 48 ? '🟡' : '🟠');
+  const ageTxt = ageH === null ? 'n/a' : (ageH < 1 ? `${Math.round(ageH * 60)} min` : `${Math.round(ageH)} h`);
+  // holders with color: 🟢 >1000 · 🟡 300-1000 · 🟠 <300
+  const hc = c.holder_count ?? 0;
+  const hDot = hc > 1000 ? '🟢' : hc >= 300 ? '🟡' : '🟠';
   return [
     `🚨 ${a.name} | ${net} — ${a.score}/100`,
     bar,
     ``,
+    `${ageDot} Age: ${ageTxt} · ${hDot} Holders: ${hc.toLocaleString('en-US')}`,
     `💰 Liquidity: $${Math.round(a.reserve).toLocaleString('en-US')}`,
     `📈 Vol 24h: $${Math.round(a.vol24h).toLocaleString('en-US')}`,
     `🛒 6h: ${a.buys6h} buys / ${a.sells6h} sells`,
