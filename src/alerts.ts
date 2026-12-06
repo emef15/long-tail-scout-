@@ -39,12 +39,13 @@ export function markAlerted(alerts, seen = loadSeen(), file = STATE_FILE) {
 
 export function formatAlert(a) {
   const c = a.security.checks;
+  const net = (a.network || 'solana').toUpperCase();
   return [
-    `🚨 ${a.name} — score ${a.score}`,
+    `🚨 ${a.name} (${net}) — score ${a.score}/100`,
     `CA: ${a.addr}`,
-    `liq $${Math.round(a.reserve).toLocaleString('en-US')} | vol24h $${Math.round(a.vol24h).toLocaleString('en-US')}`,
-    `gate PASS (GT ${c.gt_score}, top10 excl LP ${c.top10_excl_lp_pct}%, dev ${c.dev_holding_pct}%, mint/freeze revoked)`,
-    `smart money ${a.smartMoney.smart_net_positive}/${a.smartMoney.traders_sampled} | buys/sells 6h ${a.buys6h}/${a.sells6h}`,
-    `trace: /pools/megafilter /tokens/${a.addr}/info /top_holders /top_traders /wallets/{addr}/pnl`,
+    `💧 Liquidity $${Math.round(a.reserve).toLocaleString('en-US')} · Vol24h $${Math.round(a.vol24h).toLocaleString('en-US')}`,
+    `✅ Gate: GT ${Math.round(c.gt_score)} · top10 ${c.top10_excl_lp_pct}% · dev ${c.dev_holding_pct}% · mint/freeze revoked`,
+    `🧠 Smart money ${a.smartMoney.smart_net_positive}/${a.smartMoney.traders_sampled} · 6h ${a.buys6h} buys / ${a.sells6h} sells`,
+    `🔬 Trace: megafilter → info → top_holders → top_traders → wallet PnL`,
   ].join('\n');
 }
