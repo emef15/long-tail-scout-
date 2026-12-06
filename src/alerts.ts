@@ -40,12 +40,21 @@ export function markAlerted(alerts, seen = loadSeen(), file = STATE_FILE) {
 export function formatAlert(a) {
   const c = a.security.checks;
   const net = (a.network || 'solana').toUpperCase();
+  // score bar: 10 dots, filled = score/10 (SOLTRENDING style)
+  const filled = Math.max(0, Math.min(10, Math.round((a.score ?? 0) / 10)));
+  const bar = '🟢'.repeat(filled) + (filled < 10 ? '⚪'.repeat(10 - filled) : '');
+  const dex = net === 'SOLANA' ? 'solana' : (net === 'BASE' ? 'base' : 'bsc');
   return [
-    `🚨 ${a.name} (${net}) — score ${a.score}/100`,
-    `CA: ${a.addr}`,
-    `💧 Liquidity $${Math.round(a.reserve).toLocaleString('en-US')} · Vol24h $${Math.round(a.vol24h).toLocaleString('en-US')}`,
-    `✅ Gate: GT ${Math.round(c.gt_score)} · top10 ${c.top10_excl_lp_pct}% · dev ${c.dev_holding_pct}% · mint/freeze revoked`,
-    `🧠 Smart money ${a.smartMoney.smart_net_positive}/${a.smartMoney.traders_sampled} · 6h ${a.buys6h} buys / ${a.sells6h} sells`,
-    `🔬 Trace: megafilter → info → top_holders → top_traders → wallet PnL`,
+    `🚨 ${a.name} | ${net} — ${a.score}/100`,
+    bar,
+    ``,
+    `💰 Liquidity: $${Math.round(a.reserve).toLocaleString('en-US')}`,
+    `📈 Vol 24h: $${Math.round(a.vol24h).toLocaleString('en-US')}`,
+    `🛒 6h: ${a.buys6h} buys / ${a.sells6h} sells`,
+    `🧠 Smart money: ${a.smartMoney.smart_net_positive}/${a.smartMoney.traders_sampled} verified traders`,
+    `🛡️ Gate PASS: GT ${Math.round(c.gt_score)} · top10 ${c.top10_excl_lp_pct}% · dev ${c.dev_holding_pct}% · mint/freeze revoked`,
+    ``,
+    `📍 CA: \`${a.addr}\``,
+    `🔎 [DexScreener](https://dexscreener.com/${dex}/${a.addr}) | 🌐 [Live Board](https://emef15.github.io/long-tail-scout-/) | 🤖 /score ${a.name.split(' / ')[0].toLowerCase().replace(/[^a-z0-9]/g, '')}`,
   ].join('\n');
 }
