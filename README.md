@@ -28,7 +28,7 @@ score = liquidity (25) + 24h volume (25) + buy/sell flow (20) + security gate (1
 - **volume**: 24h USD volume, capped at $2M
 - **flow**: buys ÷ (buys + sells) over 6h
 - **gate**: 15 points only if every security check passes (GT ≥ 60, top-10 excl-LP ≤ 60%, dev holding ≤ 10%, mint authority revoked, freeze authority revoked)
-- **smart money**: share of the top-5 traders whose wallet shows > $10k lifetime realised PnL and a positive position here
+- **smart money**: a trader counts as smart only if **(1)** lifetime *realised* PnL > $10k (unrealized/paper gains excluded, the API separates the two), **(2)** net-positive on this specific token, sampled from the pool's recent top traders (`sort=realized_pnl_usd_desc`). Old entries age out of the sample. Smart money can nudge a score but never carries one: it is 15 of 100 points behind the security gate.
 
 ## How Coingecko API is used
 
@@ -106,6 +106,14 @@ dashboard/        index.html (static board) + report.json (the scan it renders)
 [90.1] TRUMP / USDC  | liq $3,686,307 | vol $4,655,006 | buys/sells 6h 2800/2724 | gate PASS (gt 87, top10 0%) | smart 5/5
 [89.6] CLAUDIA / SOL | liq $486,315  | vol $2,643,342 | buys/sells 6h 1715/1863 | gate PASS (gt 89, top10 0%) | smart 5/5
 ```
+
+## Known gaps & roadmap
+
+Stated openly rather than papered over:
+
+- **EVM gate is shallower by design**: Base/BSC don't expose mint/freeze authority, so the gate there is GT score + holder concentration. Honeypot simulation and sell-tax detection are not in yet — top of the roadmap for the EVM pipeline.
+- **Entry timing is not measured**: smart money looks at realised outcomes, not whether a wallet entered before public liquidity (or received tokens by transfer). Recent-trader sampling blunts this, it doesn't eliminate it.
+- **Crowd-wide profitability is approximated**: the trader sample (top 5) stands in for the whole holder base — per-holder PnL isn't exposed by the API.
 
 ## Notes & limits
 
