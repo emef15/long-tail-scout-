@@ -4,7 +4,24 @@
 import { scanOnce } from './scanner.ts';
 import { pickAlerts, markAlerted, formatAlert, loadSeen, saveSeen } from './alerts.ts';
 import { archiveScan, timeMachine } from './timemachine.ts';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { buildOutcomes, markOutcomes } from './outcomes.ts';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
+
+// pool -> first-alert time, for the 24h outcome follow-up
+function firstAlertAt() {
+  const f = 'state/alerted.json';
+  try {
+    const j = JSON.parse(readFileSync(f, 'utf8'));
+    return j.first_alert_at ?? {};
+  } catch { return {}; }
+}
+function stampFirstAlert(pools, ts) {
+  const f = 'state/alerted.json';
+  let j = {}; try { j = JSON.parse(readFileSync(f, 'utf8')); } catch {}
+  j.first_alert_at ??= {};
+  for (const p of pools) if (!j.first_alert_at[p]) j.first_alert_at[p] = ts;
+  writeFileSync(f, JSON.stringify(j, null, 1));
+}
 
 const report = await scanOnce();
 mkdirSync('state', { recursive: true });
@@ -34,5 +51,20 @@ if (alerts.length) {
     alerts: alerts.map(formatAlert),
   }, null, 1));
   markAlerted(alerts, seen);
+  stampFirstAlert(alerts.map((a) => a.pool), report.generated_at);
   console.log(`[scout] wrote pending_alerts.json (${alerts.length} alert(s), marked as seen)`);
 }
+
+// 24h outcome follow-up for previously alerted tokens
+try {
+  const snaps = existsSync('state/snapshots/snapshots.json')
+    ? JSON.parse(readFileSync('state/snapshots/snapshots.json', 'utf8')) : [];
+  const lines = buildOutcomes(report, firstAlertAt(), snaps);
+  if (lines.length) {
+    writeFileSync('pending_outcomes.json', JSON.stringify({
+      generated_at: report.generated_at, lines: lines.map((l) => l.text),
+    }, null, 1));
+    markOutcomes(lines);
+    console.log(`[scout] wrote pending_outcomes.json (${lines.length} follow-up(s))`);
+  }
+} catch (e) { console.log('[scout] outcomes skipped:', e.message); }

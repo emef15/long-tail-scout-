@@ -173,6 +173,23 @@ def broadcast(subs):
     print(f"[bot] broadcast {n} subscriber(s): {gen}")
     return n
 
+def broadcast_outcomes(subs):
+    outcomes = load(ROOT / 'pending_outcomes.json', {})
+    ogen = outcomes.get('generated_at', '')
+    osent = load(ROOT / 'state/outcomes_sent.json', [])
+    obody = "\n\n".join(outcomes.get('lines', []))
+    if not (ogen and obody) or ogen in osent: return 0
+    otext = f"📋 Long Tail Scout — 24h alert follow-up ({ogen[:16]} UTC)\n\n{obody}"
+    for chat_id in list(subs):
+        try:
+            api('sendMessage', chat_id=chat_id, text=otext)
+        except Exception as e:
+            print(f"[bot] outcome send fail {chat_id}: {e}")
+    osent.append(ogen)
+    save(ROOT / 'state/outcomes_sent.json', osent[-100:])
+    print(f"[bot] outcome broadcast: {ogen}")
+    return 1
+
 def main():
     if not TOKEN:
         sys.exit('TG_BOT_TOKEN not set')
@@ -186,9 +203,11 @@ def main():
             for u in updates:
                 offset = u['update_id'] + 1
                 handle_update(u, subs)
-            # broadcast pending alerts (checks every cycle ~50s)
+            # broadcast pending alerts + 24h outcomes (checks every cycle ~50s)
             if alerts_pending():
                 broadcast(subs)
+            if outcomes_pending():
+                broadcast_outcomes(subs)
         except KeyboardInterrupt:
             break
         except Exception as e:
@@ -200,6 +219,14 @@ def alerts_pending():
         alerts = load(ALERTS_FILE, {})
         sent = load(SENT_FILE, [])
         return bool(alerts.get('alerts')) and alerts.get('generated_at') not in sent
+    except Exception:
+        return False
+
+def outcomes_pending():
+    try:
+        o = load(ROOT / 'pending_outcomes.json', {})
+        osent = load(ROOT / 'state/outcomes_sent.json', [])
+        return bool(o.get('lines')) and o.get('generated_at') not in osent
     except Exception:
         return False
 
