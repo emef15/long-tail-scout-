@@ -79,6 +79,10 @@ python3 -m http.server 8799 --directory dashboard
 
 The dashboard is static HTML/CSS/JS: it fetches `report.json` next to it and renders the board. No build step, no network calls of its own.
 
+## Demo
+
+🎬 **Demo video (~1 min): [watch on X](https://x.com/EMEF0815/status/2128731358457663635)** — full walkthrough: live scan → security gate → alerts → Telegram bot → dashboard time machine. A copy is also in `demo/demo.mp4`.
+
 ## Community alerts (Telegram)
 
 **Try it live: [@Scanerscout_bot](https://t.me/Scanerscout_bot)** — send `/start` to subscribe, `/latest` for the current board (with CA, tap-to-copy), `/network base` for a per-chain view, `/ca <address>` for a token breakdown.
