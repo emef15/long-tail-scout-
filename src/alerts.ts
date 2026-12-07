@@ -24,17 +24,32 @@ export function saveSeen(seen, file = STATE_FILE) {
 }
 
 // returns array of {name, score, ...} worth alerting; does NOT mutate state
+// A token alerts when gate passes AND score >= ALERT_SCORE AND either:
+//   - never alerted before, OR
+//   - new-high: score improved by >= ALERT_UPGRADE points vs the last alerted score
+export const ALERT_UPGRADE = 10;
+
 export function pickAlerts(report, seen = loadSeen()) {
   const seenSet = new Set(seen.alerted);
-  return (report.results ?? []).filter((r) =>
-    r.security?.pass && (r.score ?? 0) >= ALERT_SCORE && !seenSet.has(r.pool));
+  const scores = seen.scores ?? {}; // pool -> last alerted score
+  return (report.results ?? []).filter((r: any) => {
+    if (!r.security?.pass || (r.score ?? 0) < ALERT_SCORE) return false;
+    if (!seenSet.has(r.pool)) return true;
+    const prev = scores[r.pool];
+    return typeof prev === 'number' && (r.score ?? 0) - prev >= ALERT_UPGRADE;
+  }).map((r: any) => {
+    const prev = scores[r.pool];
+    if (seenSet.has(r.pool)) r.upgrade_from = prev; // mark re-alert so formatter can say "new high"
+    return r;
+  });
 }
 
 // records pools as seen; call AFTER notifications are actually delivered
 export function markAlerted(alerts, seen = loadSeen(), file = STATE_FILE) {
   const seenSet = new Set(seen.alerted);
-  for (const a of alerts) seenSet.add(a.pool);
-  saveSeen({ alerted: [...seenSet] }, file);
+  const scores = { ...(seen.scores ?? {}) };
+  for (const a of alerts) { seenSet.add(a.pool); scores[a.pool] = a.score; }
+  saveSeen({ alerted: [...seenSet], scores }, file);
 }
 
 export function formatAlert(a) {
@@ -52,7 +67,7 @@ export function formatAlert(a) {
   const hc = c.holder_count ?? 0;
   const hDot = hc > 1000 ? '🟢' : hc >= 300 ? '🟡' : '🟠';
   return [
-    `🚨 ${a.name} | ${net} — ${a.score}/100`,
+    `🚨 ${a.upgrade_from != null ? `📈 NEW HIGH ${a.name} | ${net} — ${a.score}/100 (was ${a.upgrade_from})` : `${a.name} | ${net} — ${a.score}/100`}`,
     bar,
     ``,
     `${ageDot} Age: ${ageTxt} · ${hDot} Holders: ${hc.toLocaleString('en-US')}`,
