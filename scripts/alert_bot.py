@@ -80,12 +80,22 @@ def handle_update(u, subs):
         api('sendMessage', chat_id=chat_id, parse_mode='Markdown', text=f"{q.upper()} top-5 ({gen} UTC):\n" + "\n\n".join(lines))
     elif low.startswith('/latest'):
         r = load(ROOT / 'report.json', {})
-        results = (r.get('results') or [])[:5]
+        all_res = (r.get('results') or [])
+        # curated: gate PASS first, then by score; flag bot-burst (dev-bot buying: many buys, few buyers)
+        def burst(x):
+            b = x.get('buyers6h') or 0
+            return (x.get('buys6h') or 0) / b if b else 0
+        results = sorted(all_res, key=lambda x: (not x.get('security', {}).get('pass'), -(x.get('score') or 0)))[:5]
         if not results:
             api('sendMessage', chat_id=chat_id, text="No scan yet."); return
         gen = r.get('generated_at', '')[:16].replace('T', ' ')
-        lines = [f"[{x.get('score','-')}] {x['name']} · {(x.get('network') or 'solana').upper()} — gate {'PASS' if x.get('security',{}).get('pass') else 'FAIL'} · smart {x.get('smartMoney',{}).get('smart_net_positive','-')}/{x.get('smartMoney',{}).get('traders_sampled','-')}\nCA: `{x.get('addr','')}`" for x in results]
-        api('sendMessage', chat_id=chat_id, parse_mode='Markdown', text=f"Latest scan ({gen} UTC) — tap CA to copy:\n" + "\n\n".join(lines))
+        lines = []
+        for x in results:
+            bp = burst(x)
+            flag = ' ⚠️bot-burst' if bp >= 50 else ''
+            extra = f" · ⚠️ {bp:.0f} buys/buyer" if bp >= 50 else ''
+            lines.append(f"[{x.get('score','-')}] {x['name']} · {(x.get('network') or 'solana').upper()} — gate {'PASS' if x.get('security',{}).get('pass') else 'FAIL'} · smart {x.get('smartMoney',{}).get('smart_net_positive','-')}/{x.get('smartMoney',{}).get('traders_sampled','-')}{flag}\nCA: `{x.get('addr','')}`")
+        api('sendMessage', chat_id=chat_id, parse_mode='Markdown', text=f"Latest scan ({gen} UTC) — curated: gate PASS first. Tap CA to copy:\n" + "\n\n".join(lines))
     elif low.startswith('/movers'):
         tm = load(ROOT / 'tm.json', {})
         mv = (tm.get('movers') or {}).get('movers') or []

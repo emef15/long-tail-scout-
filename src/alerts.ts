@@ -58,7 +58,7 @@ export function formatAlert(a) {
     `${ageDot} Age: ${ageTxt} · ${hDot} Holders: ${hc.toLocaleString('en-US')}`,
     `💰 Liquidity: $${Math.round(a.reserve).toLocaleString('en-US')}`,
     `📈 Vol 24h: $${Math.round(a.vol24h).toLocaleString('en-US')}`,
-    `🛒 6h: ${a.buys6h} buys / ${a.sells6h} sells`,
+    `🛒 6h: ${a.buys6h} buys / ${a.sells6h} sells${(a.buys6h ?? 0) / Math.max(1, a.buyers6h ?? 1) >= 50 ? ` ⚠️ bot-burst (${Math.round((a.buys6h ?? 0) / Math.max(1, a.buyers6h ?? 1))} buys/buyer — likely dev-wallet activity)` : ''}`,
     `🧠 Smart money: ${a.smartMoney.smart_net_positive}/${a.smartMoney.traders_sampled} verified traders`,
     `🛡️ Gate PASS: GT ${Math.round(c.gt_score)} · top10 ${c.top10_excl_lp_pct}% · dev ${c.dev_holding_pct}% · mint/freeze revoked`,
     ``,
