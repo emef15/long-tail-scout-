@@ -18,6 +18,16 @@ Five stages, each one a documented Coingecko endpoint:
 
 Output: a 0–100 launch-readiness score, plus the full API trace (path, params, status, timestamp) for every call made.
 
+## Built for this hackathon (from 1 Dec onwards)
+
+Long Tail Scout was built entirely during the Long Tail hackathon window (1–15 Dec). Nothing predates it:
+
+- **1–2 Dec** — scanner core (`src/scanner.ts`, `src/run.ts`): megafilter discovery, security gate, holder concentration, wallet-PnL smart money, traced scoring.
+- **3 Dec** — static dashboard (`dashboard/`) with per-chain filters and Coingecko attribution, deployed to GitHub Pages.
+- **4–5 Dec** — community alert engine (`src/run_alerts.ts`, `src/alerts.ts`) + live Telegram bot (`scripts/alert_bot.py`) with a watchdog; hackathon submission shipped.
+- **5–7 Dec** — time machine (`src/timemachine.ts`): 4-hourly snapshot archive, dashboard movers strip, `/movers` command; token-outcome follow-ups (`src/outcomes.ts`) so every alert gets an honest 24h report.
+- **7–8 Dec** — subscriber menu (`setMyCommands`), dedupe so 24h follow-ups are delivered exactly once.
+
 ## Score
 
 ```
