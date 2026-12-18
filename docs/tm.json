@@ -3,48 +3,48 @@
  "movers": {
   "movers": [
    {
+    "pool": "solana_GqcCzC3NRhytCtjU1Q9Dikihf7udq2UzXQHeywPkf4AV",
+    "name": "MCU / SOL",
+    "score": 62,
+    "gate": true,
+    "gt": 84.4155844155844,
+    "smart": "0/5",
+    "reserve": 992163.7302,
+    "vol24h": 259546.555772855,
+    "buys6h": 5187,
+    "sells6h": 348,
+    "delta": 0.2,
+    "prevScore": 61.8,
+    "note": ""
+   },
+   {
     "pool": "solana_3oM4rJhwzDS82QZe9jH8LfeqADjbX6SWeKfDwyFJnPkN",
     "name": "NBC / SOL",
-    "score": 73.9,
+    "score": 74,
     "gate": true,
     "gt": 75.94805194805195,
     "smart": "5/5",
-    "reserve": 237870.7206,
-    "vol24h": 124273.447766901,
-    "buys6h": 4515,
-    "sells6h": 348,
-    "delta": 0.4,
-    "prevScore": 73.5,
+    "reserve": 238841.5418,
+    "vol24h": 124320.136232086,
+    "buys6h": 4543,
+    "sells6h": 347,
+    "delta": 0.1,
+    "prevScore": 73.9,
     "note": ""
    },
    {
     "pool": "solana_F4qLFdiUxBDLivDcXaTDzJsuqZn8LHDmWs3fFq5PSyAe",
     "name": "NBC / SOL",
-    "score": 73.6,
+    "score": 73.7,
     "gate": true,
     "gt": 85.71428571428571,
     "smart": "5/5",
-    "reserve": 590688.9457,
-    "vol24h": 420828.69836685,
-    "buys6h": 6418,
-    "sells6h": 3211,
-    "delta": 0.2,
-    "prevScore": 73.4,
-    "note": ""
-   },
-   {
-    "pool": "solana_GqcCzC3NRhytCtjU1Q9Dikihf7udq2UzXQHeywPkf4AV",
-    "name": "MCU / SOL",
-    "score": 61.8,
-    "gate": true,
-    "gt": 84.4155844155844,
-    "smart": "0/5",
-    "reserve": 969920.6397,
-    "vol24h": 244906.740902315,
-    "buys6h": 5067,
-    "sells6h": 348,
-    "delta": 0.2,
-    "prevScore": 61.6,
+    "reserve": 597373.2563,
+    "vol24h": 432302.165957109,
+    "buys6h": 6429,
+    "sells6h": 3215,
+    "delta": 0.1,
+    "prevScore": 73.6,
     "note": ""
    },
    {
@@ -54,42 +54,12 @@
     "gate": true,
     "gt": 76.36363636363636,
     "smart": "3/5",
-    "reserve": 517133.0849,
-    "vol24h": 538885.48145983,
-    "buys6h": 13890,
-    "sells6h": 1928,
+    "reserve": 522201.549,
+    "vol24h": 541830.71267296,
+    "buys6h": 13925,
+    "sells6h": 1933,
     "delta": 0,
     "prevScore": 73.3,
-    "note": ""
-   },
-   {
-    "pool": "solana_2YKmqKfuLoJ6X6HYZ29dKtRoSKp9rYUzc1em2kfQmLqo",
-    "name": "GTFS / SOL",
-    "score": 65.4,
-    "gate": true,
-    "gt": 81.55844155844156,
-    "smart": "3/5",
-    "reserve": 1498023.7059,
-    "vol24h": 171472.688047908,
-    "buys6h": 8687,
-    "sells6h": 3462,
-    "delta": 0,
-    "prevScore": 65.4,
-    "note": ""
-   },
-   {
-    "pool": "solana_7ZMqgpyikCTSbQSDnJit36Bwg215sm4fpDapksPnYi3q",
-    "name": "USQR / SOL",
-    "score": 76.6,
-    "gate": true,
-    "gt": 85.71428571428571,
-    "smart": "4/5",
-    "reserve": 562983.9987,
-    "vol24h": 559592.708600238,
-    "buys6h": 13900,
-    "sells6h": 1935,
-    "delta": -0.3,
-    "prevScore": 76.9,
     "note": ""
    },
    {
@@ -99,17 +69,76 @@
     "gate": true,
     "gt": 89.87012987012987,
     "smart": "2/5",
-    "reserve": 1927454.9864,
-    "vol24h": 102107.526825024,
-    "buys6h": 8650,
-    "sells6h": 3461,
+    "reserve": 1935922.0801,
+    "vol24h": 102833.397786683,
+    "buys6h": 8684,
+    "sells6h": 3475,
+    "delta": 0,
+    "prevScore": 61.6,
+    "note": ""
+   },
+   {
+    "pool": "solana_7ZMqgpyikCTSbQSDnJit36Bwg215sm4fpDapksPnYi3q",
+    "name": "USQR / SOL",
+    "score": 76.5,
+    "gate": true,
+    "gt": 85.71428571428571,
+    "smart": "4/5",
+    "reserve": 566970.9669,
+    "vol24h": 554448.624909029,
+    "buys6h": 13940,
+    "sells6h": 1937,
+    "delta": -0.1,
+    "prevScore": 76.6,
+    "note": ""
+   },
+   {
+    "pool": "solana_2YKmqKfuLoJ6X6HYZ29dKtRoSKp9rYUzc1em2kfQmLqo",
+    "name": "GTFS / SOL",
+    "score": 62.5,
+    "gate": true,
+    "gt": 81.55844155844156,
+    "smart": "2/5",
+    "reserve": 1502149.0815,
+    "vol24h": 173761.297360123,
+    "buys6h": 8728,
+    "sells6h": 3480,
+    "delta": -2.9,
+    "prevScore": 65.4,
+    "note": "smart money 3/5 -> 2/5"
+   },
+   {
+    "pool": "solana_BaKQ1HKAHFqsLi5oFFBfPHPpiRURG1A1sWmtp9xb3byg",
+    "name": "USFF / SOL",
+    "score": 62.2,
+    "gate": true,
+    "gt": 77.76623376623377,
+    "smart": "0/5",
+    "reserve": 1364857.2778,
+    "vol24h": 263099.36828059,
+    "buys6h": 18243,
+    "sells6h": 1065,
+    "delta": null,
+    "note": "new in latest scan"
+   },
+   {
+    "pool": "solana_BWbkoLTA6deoDSu85rNtqHnjPuB9gaZPhy6piAbSr3vV",
+    "name": "UOX / SOL",
+    "score": 56.1,
+    "gate": true,
+    "gt": 75.94805194805195,
+    "smart": "1/5",
+    "reserve": 248726.1368,
+    "vol24h": 100079.776843781,
+    "buys6h": 1048,
+    "sells6h": 698,
     "delta": null,
     "note": "new in latest scan"
    }
   ],
   "compared": [
-   "2026-12-18T21:31:32.107Z",
-   "2026-12-18T22:32:25.010Z"
+   "2026-12-18T22:32:25.010Z",
+   "2026-12-18T23:33:30.713Z"
   ]
  },
  "timelines": {
@@ -212,6 +241,17 @@
     "vol24h": 559592.708600238,
     "buys6h": 13900,
     "sells6h": 1935
+   },
+   {
+    "at": "2026-12-18T23:33:30.713Z",
+    "score": 76.5,
+    "gate": true,
+    "gt": 85.71428571428571,
+    "smart": "4/5",
+    "reserve": 566970.9669,
+    "vol24h": 554448.624909029,
+    "buys6h": 13940,
+    "sells6h": 1937
    }
   ],
   "solana_3oM4rJhwzDS82QZe9jH8LfeqADjbX6SWeKfDwyFJnPkN": [
@@ -412,6 +452,17 @@
     "vol24h": 124273.447766901,
     "buys6h": 4515,
     "sells6h": 348
+   },
+   {
+    "at": "2026-12-18T23:33:30.713Z",
+    "score": 74,
+    "gate": true,
+    "gt": 75.94805194805195,
+    "smart": "5/5",
+    "reserve": 238841.5418,
+    "vol24h": 124320.136232086,
+    "buys6h": 4543,
+    "sells6h": 347
    }
   ],
   "solana_F4qLFdiUxBDLivDcXaTDzJsuqZn8LHDmWs3fFq5PSyAe": [
@@ -513,6 +564,17 @@
     "vol24h": 420828.69836685,
     "buys6h": 6418,
     "sells6h": 3211
+   },
+   {
+    "at": "2026-12-18T23:33:30.713Z",
+    "score": 73.7,
+    "gate": true,
+    "gt": 85.71428571428571,
+    "smart": "5/5",
+    "reserve": 597373.2563,
+    "vol24h": 432302.165957109,
+    "buys6h": 6429,
+    "sells6h": 3215
    }
   ],
   "solana_3d23L2hZvkBuXvehp96Zp49GQsjqZaWdJGDEKiykoesa": [
@@ -603,6 +665,17 @@
     "vol24h": 538885.48145983,
     "buys6h": 13890,
     "sells6h": 1928
+   },
+   {
+    "at": "2026-12-18T23:33:30.713Z",
+    "score": 73.3,
+    "gate": true,
+    "gt": 76.36363636363636,
+    "smart": "3/5",
+    "reserve": 522201.549,
+    "vol24h": 541830.71267296,
+    "buys6h": 13925,
+    "sells6h": 1933
    }
   ],
   "solana_2YKmqKfuLoJ6X6HYZ29dKtRoSKp9rYUzc1em2kfQmLqo": [
@@ -693,6 +766,30 @@
     "vol24h": 171472.688047908,
     "buys6h": 8687,
     "sells6h": 3462
+   },
+   {
+    "at": "2026-12-18T23:33:30.713Z",
+    "score": 62.5,
+    "gate": true,
+    "gt": 81.55844155844156,
+    "smart": "2/5",
+    "reserve": 1502149.0815,
+    "vol24h": 173761.297360123,
+    "buys6h": 8728,
+    "sells6h": 3480
+   }
+  ],
+  "solana_BaKQ1HKAHFqsLi5oFFBfPHPpiRURG1A1sWmtp9xb3byg": [
+   {
+    "at": "2026-12-18T23:33:30.713Z",
+    "score": 62.2,
+    "gate": true,
+    "gt": 77.76623376623377,
+    "smart": "0/5",
+    "reserve": 1364857.2778,
+    "vol24h": 263099.36828059,
+    "buys6h": 18243,
+    "sells6h": 1065
    }
   ],
   "solana_GqcCzC3NRhytCtjU1Q9Dikihf7udq2UzXQHeywPkf4AV": [
@@ -728,6 +825,17 @@
     "vol24h": 244906.740902315,
     "buys6h": 5067,
     "sells6h": 348
+   },
+   {
+    "at": "2026-12-18T23:33:30.713Z",
+    "score": 62,
+    "gate": true,
+    "gt": 84.4155844155844,
+    "smart": "0/5",
+    "reserve": 992163.7302,
+    "vol24h": 259546.555772855,
+    "buys6h": 5187,
+    "sells6h": 348
    }
   ],
   "solana_9Zrqhmv8DiWoTs9shaXNEc2qd3yJRW3FvKsycp5B8upG": [
@@ -741,6 +849,63 @@
     "vol24h": 102107.526825024,
     "buys6h": 8650,
     "sells6h": 3461
+   },
+   {
+    "at": "2026-12-18T23:33:30.713Z",
+    "score": 61.6,
+    "gate": true,
+    "gt": 89.87012987012987,
+    "smart": "2/5",
+    "reserve": 1935922.0801,
+    "vol24h": 102833.397786683,
+    "buys6h": 8684,
+    "sells6h": 3475
+   }
+  ],
+  "solana_BWbkoLTA6deoDSu85rNtqHnjPuB9gaZPhy6piAbSr3vV": [
+   {
+    "at": "2026-12-18T19:27:15.400Z",
+    "score": 55.7,
+    "gate": true,
+    "gt": 75.94805194805195,
+    "smart": "1/5",
+    "reserve": 243830.3499,
+    "vol24h": 100204.470389321,
+    "buys6h": 1048,
+    "sells6h": 694
+   },
+   {
+    "at": "2026-12-18T20:28:53.881Z",
+    "score": 55.6,
+    "gate": true,
+    "gt": 75.94805194805195,
+    "smart": "1/5",
+    "reserve": 243369.3219,
+    "vol24h": 100316.775918205,
+    "buys6h": 1053,
+    "sells6h": 694
+   },
+   {
+    "at": "2026-12-18T21:31:32.107Z",
+    "score": 55.8,
+    "gate": true,
+    "gt": 75.94805194805195,
+    "smart": "1/5",
+    "reserve": 244986.9904,
+    "vol24h": 100918.383740655,
+    "buys6h": 1061,
+    "sells6h": 701
+   },
+   {
+    "at": "2026-12-18T23:33:30.713Z",
+    "score": 56.1,
+    "gate": true,
+    "gt": 75.94805194805195,
+    "smart": "1/5",
+    "reserve": 248726.1368,
+    "vol24h": 100079.776843781,
+    "buys6h": 1048,
+    "sells6h": 698
    }
   ]
  },
