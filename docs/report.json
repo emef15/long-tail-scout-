@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T12:17:28.407Z",
+ "generated_at": "2026-12-18T13:18:19.040Z",
  "networks": [
   "solana",
   "base",
@@ -19,16 +19,16 @@
    "addr": "yUoCkWmaAyjwkZ18NCPtLeE2mrQ8rr459cuQP9zpump",
    "name": "NBC / SOL",
    "created": "2026-12-16T03:22:04Z",
-   "reserve": 214479.1445,
-   "vol24h": 120848.15956448,
-   "buys6h": 4550,
-   "sells6h": 353,
+   "reserve": 213624.2556,
+   "vol24h": 121156.13353207,
+   "buys6h": 4566,
+   "sells6h": 354,
    "buyers6h": 52,
    "security": {
     "checks": {
      "gt_score": 75.94805194805195,
      "top10_excl_lp_pct": 0.5,
-     "holders_top10_official": "1.3821",
+     "holders_top10_official": "1.3757",
      "holder_count": 1964,
      "dev_holding_pct": 0,
      "mint_authority_revoked": true,
@@ -41,7 +41,7 @@
     "traders_sampled": 5,
     "smart_net_positive": 5
    },
-   "score": 71.5,
+   "score": 71.4,
    "age_note": "created 2026-12-16T03:22:04Z (window 24-72h preferred, filter uses >=24h)"
   },
   {
@@ -50,17 +50,17 @@
    "addr": "9bM2fzTM2cWdQG4PXTMPfS5R2suNkyCpw19y5K1Zpump",
    "name": "MCU / SOL",
    "created": "2026-12-17T02:12:52Z",
-   "reserve": 648526.2949,
-   "vol24h": 152427.580476056,
-   "buys6h": 13122,
-   "sells6h": 276,
-   "buyers6h": 42,
+   "reserve": 646049.7687,
+   "vol24h": 152261.058656528,
+   "buys6h": 13164,
+   "sells6h": 274,
+   "buyers6h": 40,
    "security": {
     "checks": {
      "gt_score": 78.8051948051948,
      "top10_excl_lp_pct": 0.3,
-     "holders_top10_official": "0.5764",
-     "holder_count": 3359,
+     "holders_top10_official": "0.5746",
+     "holder_count": 3360,
      "dev_holding_pct": 0,
      "mint_authority_revoked": true,
      "freeze_authority_revoked": true
@@ -81,16 +81,16 @@
    "addr": "s3ufnforBeBgWNrFAqryvXo3aEvtMTxGYVktGEgpump",
    "name": "NOAF / SOL",
    "created": "2026-12-16T10:23:29Z",
-   "reserve": 985632.738,
-   "vol24h": 139970.583814658,
-   "buys6h": 3671,
-   "sells6h": 259,
-   "buyers6h": 17,
+   "reserve": 999936.9434,
+   "vol24h": 150509.407789125,
+   "buys6h": 3899,
+   "sells6h": 270,
+   "buyers6h": 16,
    "security": {
     "checks": {
-     "gt_score": 85.71428571428571,
+     "gt_score": 89.87012987012987,
      "top10_excl_lp_pct": 0.5,
-     "holders_top10_official": "0.6716",
+     "holders_top10_official": "0.6688",
      "holder_count": 1985,
      "dev_holding_pct": 0.05,
      "mint_authority_revoked": true,
@@ -103,7 +103,7 @@
     "traders_sampled": 5,
     "smart_net_positive": 1
    },
-   "score": 63.4,
+   "score": 63.6,
    "age_note": "created 2026-12-16T10:23:29Z (window 24-72h preferred, filter uses >=24h)"
   }
  ],
@@ -123,7 +123,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana%2Cbase%2Cbsc&reserve_in_usd_min=50000&h24_volume_usd_min=100000&pool_created_hour_min=24&tx_count_min=500&checks=good_gt_score&sort=pool_created_at_desc&include=base_token&page=1",
    "status": 200,
-   "at": "2026-12-18T12:16:42.561Z",
+   "at": "2026-12-18T13:17:42.623Z",
    "keys": [
     "0",
     "1",
@@ -162,7 +162,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana%2Cbase%2Cbsc&reserve_in_usd_min=50000&h24_volume_usd_min=100000&pool_created_hour_min=24&tx_count_min=500&checks=good_gt_score&sort=pool_created_at_desc&include=base_token&page=2",
    "status": 200,
-   "at": "2026-12-18T12:16:43.172Z",
+   "at": "2026-12-18T13:17:43.236Z",
    "keys": [
     "0",
     "1",
@@ -201,7 +201,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana%2Cbase%2Cbsc&reserve_in_usd_min=50000&h24_volume_usd_min=100000&pool_created_hour_min=24&tx_count_min=500&checks=good_gt_score&sort=pool_created_at_desc&include=base_token&page=3",
    "status": 200,
-   "at": "2026-12-18T12:16:44.189Z",
+   "at": "2026-12-18T13:17:43.814Z",
    "keys": [
     "0",
     "1",
@@ -230,7 +230,7 @@
    "params": {},
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/9bM2fzTM2cWdQG4PXTMPfS5R2suNkyCpw19y5K1Zpump/info",
    "status": 200,
-   "at": "2026-12-18T12:16:44.565Z",
+   "at": "2026-12-18T13:17:44.191Z",
    "keys": [
     "id",
     "type",
@@ -244,7 +244,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/9bM2fzTM2cWdQG4PXTMPfS5R2suNkyCpw19y5K1Zpump/top_holders?holders=20",
    "status": 200,
-   "at": "2026-12-18T12:16:45.388Z",
+   "at": "2026-12-18T13:17:44.534Z",
    "keys": [
     "id",
     "type",
@@ -259,7 +259,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/9bM2fzTM2cWdQG4PXTMPfS5R2suNkyCpw19y5K1Zpump/top_traders?traders=10&sort=realized_pnl_usd_desc",
    "status": 200,
-   "at": "2026-12-18T12:16:51.100Z",
+   "at": "2026-12-18T13:17:50.291Z",
    "keys": [
     "id",
     "type",
@@ -273,7 +273,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/DRJpAw6ZTnjg38nwRwzHyowgDQrmRmqj2T9EqLjBbsQd/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:16:52.288Z",
+   "at": "2026-12-18T13:17:51.505Z",
    "keys": [
     "id",
     "type",
@@ -287,7 +287,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/AgmLJBMDCqWynYnQiPCuj9ewsNNsBJXyzoUhD9LJzN51/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:01.417Z",
+   "at": "2026-12-18T13:17:52.434Z",
    "keys": [
     "id",
     "type",
@@ -301,7 +301,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/GdMryEyYbSsB5aonpfKdRwcrQYQY2Hfupej2978PaKUf/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:02.691Z",
+   "at": "2026-12-18T13:17:55.770Z",
    "keys": [
     "id",
     "type",
@@ -315,7 +315,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/Hy3LjuTrR88h8Nk2WgU5Nxv94mR5b1PmwUg1E3rySewZ/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:03.406Z",
+   "at": "2026-12-18T13:17:56.489Z",
    "keys": [
     "id",
     "type",
@@ -329,7 +329,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/DCTTF35kWyWHaCbrRLjAD6JFJYzjRYcLq9NkjSgJspAq/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:04.358Z",
+   "at": "2026-12-18T13:17:57.125Z",
    "keys": [
     "id",
     "type",
@@ -341,7 +341,7 @@
    "params": {},
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/s3ufnforBeBgWNrFAqryvXo3aEvtMTxGYVktGEgpump/info",
    "status": 200,
-   "at": "2026-12-18T12:17:04.707Z",
+   "at": "2026-12-18T13:17:57.497Z",
    "keys": [
     "id",
     "type",
@@ -355,7 +355,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/s3ufnforBeBgWNrFAqryvXo3aEvtMTxGYVktGEgpump/top_holders?holders=20",
    "status": 200,
-   "at": "2026-12-18T12:17:05.479Z",
+   "at": "2026-12-18T13:17:57.849Z",
    "keys": [
     "id",
     "type",
@@ -370,7 +370,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/s3ufnforBeBgWNrFAqryvXo3aEvtMTxGYVktGEgpump/top_traders?traders=10&sort=realized_pnl_usd_desc",
    "status": 200,
-   "at": "2026-12-18T12:17:06.379Z",
+   "at": "2026-12-18T13:18:00.848Z",
    "keys": [
     "id",
     "type",
@@ -384,7 +384,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/ALVMJ9bny8tFT7AapoVbbzrgCYzrjy8iHw6EHFaehgZZ/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:10.805Z",
+   "at": "2026-12-18T13:18:01.864Z",
    "keys": [
     "id",
     "type",
@@ -398,7 +398,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/9S9JTUvK6ERRWpdQXjuaNP6bMqCc3QMu7XacRvFA2xfJ/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:11.476Z",
+   "at": "2026-12-18T13:18:02.554Z",
    "keys": [
     "id",
     "type",
@@ -412,7 +412,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/26nG4qndad5Lr9Pcn833gBJoNypPh3x4uvaA7DinVNFU/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:12.228Z",
+   "at": "2026-12-18T13:18:03.202Z",
    "keys": [
     "id",
     "type",
@@ -426,7 +426,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/7MEVChcZkHmYTDR3geX1pfxvc5qMAntToJ6enHb7wGXM/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:18.207Z",
+   "at": "2026-12-18T13:18:06.070Z",
    "keys": [
     "id",
     "type",
@@ -440,7 +440,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/EjmutVtphQ8aAzGhwnT1xUgocv6SMwZi99tyMnPKjzKK/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:19.031Z",
+   "at": "2026-12-18T13:18:08.440Z",
    "keys": [
     "id",
     "type",
@@ -452,7 +452,7 @@
    "params": {},
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/yUoCkWmaAyjwkZ18NCPtLeE2mrQ8rr459cuQP9zpump/info",
    "status": 200,
-   "at": "2026-12-18T12:17:19.401Z",
+   "at": "2026-12-18T13:18:09.348Z",
    "keys": [
     "id",
     "type",
@@ -466,7 +466,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/yUoCkWmaAyjwkZ18NCPtLeE2mrQ8rr459cuQP9zpump/top_holders?holders=20",
    "status": 200,
-   "at": "2026-12-18T12:17:19.728Z",
+   "at": "2026-12-18T13:18:09.691Z",
    "keys": [
     "id",
     "type",
@@ -481,7 +481,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/solana/tokens/yUoCkWmaAyjwkZ18NCPtLeE2mrQ8rr459cuQP9zpump/top_traders?traders=10&sort=realized_pnl_usd_desc",
    "status": 200,
-   "at": "2026-12-18T12:17:21.156Z",
+   "at": "2026-12-18T13:18:10.490Z",
    "keys": [
     "id",
     "type",
@@ -495,7 +495,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/FezuKeVLDjvUhY8KRtWKGA2r3eQox1YoLf9PkAavyriR/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:22.105Z",
+   "at": "2026-12-18T13:18:11.294Z",
    "keys": [
     "id",
     "type",
@@ -509,7 +509,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/9934U1Z6fPeZRKQC2CUYZFXqCzQ57yES2GensvMh14hr/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:22.932Z",
+   "at": "2026-12-18T13:18:11.973Z",
    "keys": [
     "id",
     "type",
@@ -523,7 +523,21 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/5QsrpTqkrPFc8AYSGUD4WktcZoModAgq6AEf2cyj7Z7p/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:23.785Z",
+   "at": "2026-12-18T13:18:16.083Z",
+   "keys": [
+    "id",
+    "type",
+    "attributes"
+   ]
+  },
+  {
+   "path": "/onchain/wallets/CnNdzED147pXj7TEqo6uNM61UvDZzNKtRDHPKQsuUDgD/pnl",
+   "params": {
+    "networks": "solana"
+   },
+   "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/CnNdzED147pXj7TEqo6uNM61UvDZzNKtRDHPKQsuUDgD/pnl?networks=solana",
+   "status": 200,
+   "at": "2026-12-18T13:18:16.757Z",
    "keys": [
     "id",
     "type",
@@ -537,21 +551,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/3L22csZuxBtEK7SGJPkuSwYDXKWx5mSe5ndK5zAKpgvz/pnl?networks=solana",
    "status": 200,
-   "at": "2026-12-18T12:17:24.564Z",
-   "keys": [
-    "id",
-    "type",
-    "attributes"
-   ]
-  },
-  {
-   "path": "/onchain/wallets/FS6CbFqUe8XwCZbUpqbDAxJKF1wQWNuiJofLFPNmDVBc/pnl",
-   "params": {
-    "networks": "solana"
-   },
-   "url": "https://pro-api.coingecko.com/api/v3/onchain/wallets/FS6CbFqUe8XwCZbUpqbDAxJKF1wQWNuiJofLFPNmDVBc/pnl?networks=solana",
-   "status": 200,
-   "at": "2026-12-18T12:17:28.406Z",
+   "at": "2026-12-18T13:18:19.037Z",
    "keys": [
     "id",
     "type",
