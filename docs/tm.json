@@ -3,39 +3,39 @@
  "movers": {
   "movers": [
    {
-    "pool": "bsc_0xda4814e762dbb7896bd1d3700ee432255f3a2f6ab1a17fe0274059aa182128aa",
-    "name": "BTCB / BNB",
-    "score": 60.4,
-    "gate": false,
-    "gt": 88.05970149253731,
-    "smart": "0/0",
-    "reserve": 10466262.3624,
-    "vol24h": 2861063.880306,
-    "buys6h": 879,
-    "sells6h": 805,
-    "delta": 1.5,
-    "prevScore": 58.9,
-    "note": ""
-   },
-   {
     "pool": "base_0xfddc2b09d89893293f61c40feb8bca5ef63225a400d27676745d7502a644c00c",
     "name": "O / USDC",
-    "score": 58.8,
+    "score": 58.9,
     "gate": false,
     "gt": 78.50746268656717,
     "smart": "0/0",
-    "reserve": 234803.3919,
-    "vol24h": 12075138.3102267,
-    "buys6h": 9772,
-    "sells6h": 9203,
-    "delta": 0.4,
-    "prevScore": 58.4,
+    "reserve": 234736.9871,
+    "vol24h": 11123433.0762452,
+    "buys6h": 9824,
+    "sells6h": 9092,
+    "delta": 0.1,
+    "prevScore": 58.8,
+    "note": ""
+   },
+   {
+    "pool": "bsc_0xda4814e762dbb7896bd1d3700ee432255f3a2f6ab1a17fe0274059aa182128aa",
+    "name": "BTCB / BNB",
+    "score": 60.2,
+    "gate": false,
+    "gt": 88.05970149253731,
+    "smart": "0/0",
+    "reserve": 10514383.6207,
+    "vol24h": 2859809.08294377,
+    "buys6h": 882,
+    "sells6h": 853,
+    "delta": -0.2,
+    "prevScore": 60.4,
     "note": ""
    }
   ],
   "compared": [
-   "2026-12-21T14:48:45.036Z",
-   "2026-12-21T15:49:44.998Z"
+   "2026-12-21T15:49:44.998Z",
+   "2026-12-21T16:50:44.931Z"
   ]
  },
  "timelines": {
@@ -193,6 +193,17 @@
     "vol24h": 2861063.880306,
     "buys6h": 879,
     "sells6h": 805
+   },
+   {
+    "at": "2026-12-21T16:50:44.931Z",
+    "score": 60.2,
+    "gate": false,
+    "gt": 88.05970149253731,
+    "smart": "0/0",
+    "reserve": 10514383.6207,
+    "vol24h": 2859809.08294377,
+    "buys6h": 882,
+    "sells6h": 853
    }
   ],
   "base_0xfddc2b09d89893293f61c40feb8bca5ef63225a400d27676745d7502a644c00c": [
@@ -635,6 +646,17 @@
     "vol24h": 12075138.3102267,
     "buys6h": 9772,
     "sells6h": 9203
+   },
+   {
+    "at": "2026-12-21T16:50:44.931Z",
+    "score": 58.9,
+    "gate": false,
+    "gt": 78.50746268656717,
+    "smart": "0/0",
+    "reserve": 234736.9871,
+    "vol24h": 11123433.0762452,
+    "buys6h": 9824,
+    "sells6h": 9092
    }
   ]
  },
