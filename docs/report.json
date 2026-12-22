@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T16:13:05.971Z",
+ "generated_at": "2026-12-22T17:14:05.154Z",
  "networks": [
   "solana",
   "base",
@@ -19,17 +19,17 @@
    "addr": "0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c",
    "name": "BTCB / BNB",
    "created": "2026-12-20T02:15:08Z",
-   "reserve": 10532579.961,
-   "vol24h": 2723708.60047744,
-   "buys6h": 644,
-   "sells6h": 650,
-   "buyers6h": 190,
+   "reserve": 10477740.4885,
+   "vol24h": 2690497.04519732,
+   "buys6h": 688,
+   "sells6h": 677,
+   "buyers6h": 202,
    "security": {
     "checks": {
      "gt_score": 88.05970149253731,
      "top10_excl_lp_pct": 75.2,
-     "holders_top10_official": "75.1894",
-     "holder_count": 1757718,
+     "holders_top10_official": "75.1897",
+     "holder_count": 1757787,
      "dev_holding_pct": 0,
      "mint_authority_revoked": false,
      "freeze_authority_revoked": false
@@ -41,7 +41,7 @@
     "traders_sampled": 0,
     "smart_net_positive": 0
    },
-   "score": 60,
+   "score": 60.1,
    "age_note": "created 2026-12-20T02:15:08Z (window 24-72h preferred, filter uses >=24h)"
   }
  ],
@@ -61,7 +61,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana%2Cbase%2Cbsc&reserve_in_usd_min=50000&h24_volume_usd_min=100000&pool_created_hour_min=24&tx_count_min=500&checks=good_gt_score&sort=pool_created_at_desc&include=base_token&page=1",
    "status": 200,
-   "at": "2026-12-22T16:13:03.690Z",
+   "at": "2026-12-22T17:14:03.316Z",
    "keys": [
     "0",
     "1",
@@ -100,7 +100,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana%2Cbase%2Cbsc&reserve_in_usd_min=50000&h24_volume_usd_min=100000&pool_created_hour_min=24&tx_count_min=500&checks=good_gt_score&sort=pool_created_at_desc&include=base_token&page=2",
    "status": 200,
-   "at": "2026-12-22T16:13:04.545Z",
+   "at": "2026-12-22T17:14:03.876Z",
    "keys": [
     "0",
     "1",
@@ -139,7 +139,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/pools/megafilter?networks=solana%2Cbase%2Cbsc&reserve_in_usd_min=50000&h24_volume_usd_min=100000&pool_created_hour_min=24&tx_count_min=500&checks=good_gt_score&sort=pool_created_at_desc&include=base_token&page=3",
    "status": 200,
-   "at": "2026-12-22T16:13:05.228Z",
+   "at": "2026-12-22T17:14:04.482Z",
    "keys": [
     "0",
     "1",
@@ -168,7 +168,7 @@
    "params": {},
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/bsc/tokens/0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c/info",
    "status": 200,
-   "at": "2026-12-22T16:13:05.607Z",
+   "at": "2026-12-22T17:14:04.836Z",
    "keys": [
     "id",
     "type",
@@ -182,7 +182,7 @@
    },
    "url": "https://pro-api.coingecko.com/api/v3/onchain/networks/bsc/tokens/0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c/top_holders?holders=20",
    "status": 200,
-   "at": "2026-12-22T16:13:05.970Z",
+   "at": "2026-12-22T17:14:05.153Z",
    "keys": [
     "id",
     "type",
