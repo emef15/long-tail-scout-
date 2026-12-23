@@ -3,39 +3,39 @@
  "movers": {
   "movers": [
    {
-    "pool": "bsc_0xc7db67cfd3f01a44e3d985157b551bcc20f0b2ff",
-    "name": "GER / USDT 0.01%",
-    "score": 58.1,
-    "gate": true,
-    "gt": 76.83582089552239,
-    "smart": "0/5",
-    "reserve": 1014694.012,
-    "vol24h": 176896.620355096,
-    "buys6h": 209,
-    "sells6h": 54,
-    "delta": 0.8,
-    "prevScore": 57.3,
-    "note": ""
-   },
-   {
     "pool": "bsc_0x85a94254b0c9f654998b9e812225d340a368858e",
     "name": "quq / USDT",
     "score": 59.2,
     "gate": false,
     "gt": 83.28358208955223,
     "smart": "0/0",
-    "reserve": 538087.2099,
-    "vol24h": 56618246.5503759,
-    "buys6h": 793,
-    "sells6h": 924,
-    "delta": -0.2,
-    "prevScore": 59.4,
+    "reserve": 540888.8125,
+    "vol24h": 56203154.8594189,
+    "buys6h": 657,
+    "sells6h": 775,
+    "delta": 0,
+    "prevScore": 59.2,
+    "note": ""
+   },
+   {
+    "pool": "bsc_0xc7db67cfd3f01a44e3d985157b551bcc20f0b2ff",
+    "name": "GER / USDT 0.01%",
+    "score": 58.1,
+    "gate": true,
+    "gt": 76.83582089552239,
+    "smart": "0/5",
+    "reserve": 1015577.0077,
+    "vol24h": 176975.571404081,
+    "buys6h": 209,
+    "sells6h": 54,
+    "delta": 0,
+    "prevScore": 58.1,
     "note": ""
    }
   ],
   "compared": [
-   "2026-12-23T17:38:10.502Z",
-   "2026-12-23T18:39:10.404Z"
+   "2026-12-23T18:39:10.404Z",
+   "2026-12-23T19:40:10.725Z"
   ]
  },
  "timelines": {
@@ -303,6 +303,17 @@
     "vol24h": 56618246.5503759,
     "buys6h": 793,
     "sells6h": 924
+   },
+   {
+    "at": "2026-12-23T19:40:10.725Z",
+    "score": 59.2,
+    "gate": false,
+    "gt": 83.28358208955223,
+    "smart": "0/0",
+    "reserve": 540888.8125,
+    "vol24h": 56203154.8594189,
+    "buys6h": 657,
+    "sells6h": 775
    }
   ],
   "bsc_0xc7db67cfd3f01a44e3d985157b551bcc20f0b2ff": [
@@ -336,6 +347,17 @@
     "smart": "0/5",
     "reserve": 1014694.012,
     "vol24h": 176896.620355096,
+    "buys6h": 209,
+    "sells6h": 54
+   },
+   {
+    "at": "2026-12-23T19:40:10.725Z",
+    "score": 58.1,
+    "gate": true,
+    "gt": 76.83582089552239,
+    "smart": "0/5",
+    "reserve": 1015577.0077,
+    "vol24h": 176975.571404081,
     "buys6h": 209,
     "sells6h": 54
    }
