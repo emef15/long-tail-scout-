@@ -3,39 +3,39 @@
  "movers": {
   "movers": [
    {
+    "pool": "bsc_0xc7db67cfd3f01a44e3d985157b551bcc20f0b2ff",
+    "name": "GER / USDT 0.01%",
+    "score": 58.3,
+    "gate": true,
+    "gt": 76.83582089552239,
+    "smart": "0/5",
+    "reserve": 1017514.2541,
+    "vol24h": 175801.361221664,
+    "buys6h": 229,
+    "sells6h": 56,
+    "delta": 0.3,
+    "prevScore": 58,
+    "note": ""
+   },
+   {
     "pool": "bsc_0x85a94254b0c9f654998b9e812225d340a368858e",
     "name": "quq / USDT",
     "score": 59.6,
     "gate": false,
     "gt": 83.28358208955223,
     "smart": "0/0",
-    "reserve": 540016.5252,
-    "vol24h": 56034725.1250973,
-    "buys6h": 436,
-    "sells6h": 477,
-    "delta": 0.1,
-    "prevScore": 59.5,
-    "note": ""
-   },
-   {
-    "pool": "bsc_0xc7db67cfd3f01a44e3d985157b551bcc20f0b2ff",
-    "name": "GER / USDT 0.01%",
-    "score": 58,
-    "gate": true,
-    "gt": 76.83582089552239,
-    "smart": "0/5",
-    "reserve": 1016608.7147,
-    "vol24h": 176346.002386292,
-    "buys6h": 208,
-    "sells6h": 55,
-    "delta": -0.1,
-    "prevScore": 58.1,
+    "reserve": 536461.4042,
+    "vol24h": 56052067.4683768,
+    "buys6h": 287,
+    "sells6h": 314,
+    "delta": 0,
+    "prevScore": 59.6,
     "note": ""
    }
   ],
   "compared": [
-   "2026-12-23T20:41:10.190Z",
-   "2026-12-23T21:42:10.148Z"
+   "2026-12-23T21:42:10.148Z",
+   "2026-12-23T22:43:10.157Z"
   ]
  },
  "timelines": {
@@ -336,6 +336,17 @@
     "vol24h": 56034725.1250973,
     "buys6h": 436,
     "sells6h": 477
+   },
+   {
+    "at": "2026-12-23T22:43:10.157Z",
+    "score": 59.6,
+    "gate": false,
+    "gt": 83.28358208955223,
+    "smart": "0/0",
+    "reserve": 536461.4042,
+    "vol24h": 56052067.4683768,
+    "buys6h": 287,
+    "sells6h": 314
    }
   ],
   "bsc_0xc7db67cfd3f01a44e3d985157b551bcc20f0b2ff": [
@@ -404,6 +415,17 @@
     "vol24h": 176346.002386292,
     "buys6h": 208,
     "sells6h": 55
+   },
+   {
+    "at": "2026-12-23T22:43:10.157Z",
+    "score": 58.3,
+    "gate": true,
+    "gt": 76.83582089552239,
+    "smart": "0/5",
+    "reserve": 1017514.2541,
+    "vol24h": 175801.361221664,
+    "buys6h": 229,
+    "sells6h": 56
    }
   ]
  },
