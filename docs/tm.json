@@ -1,97 +1,12 @@
 {
  "scans_archived": 42,
  "movers": {
-  "movers": [
-   {
-    "pool": "bsc_0xcae886b60c98be40c3fde920c7e02fc693718451",
-    "name": "XDragon / 羊爱善狼 0.3%",
-    "score": 60.6,
-    "gate": true,
-    "gt": 75.34328358208955,
-    "smart": "5/5",
-    "reserve": 603230.9814,
-    "vol24h": 134884.4593392,
-    "buys6h": 80,
-    "sells6h": 331,
-    "delta": 0.8,
-    "prevScore": 59.8,
-    "note": ""
-   }
-  ],
+  "movers": [],
   "compared": [
-   "2026-12-27T12:07:14.647Z",
-   "2026-12-27T13:08:13.288Z"
+   "2026-12-27T13:08:13.288Z",
+   "2026-12-27T14:09:04.586Z"
   ]
  },
- "timelines": {
-  "bsc_0xcae886b60c98be40c3fde920c7e02fc693718451": [
-   {
-    "at": "2026-12-27T08:03:10.025Z",
-    "score": 59,
-    "gate": true,
-    "gt": 75.34328358208955,
-    "smart": "5/5",
-    "reserve": 601537.1478,
-    "vol24h": 116069.467433207,
-    "buys6h": 52,
-    "sells6h": 363
-   },
-   {
-    "at": "2026-12-27T09:04:11.092Z",
-    "score": 59.2,
-    "gate": true,
-    "gt": 75.34328358208955,
-    "smart": "5/5",
-    "reserve": 601018.6517,
-    "vol24h": 115041.656114876,
-    "buys6h": 57,
-    "sells6h": 359
-   },
-   {
-    "at": "2026-12-27T10:05:12.143Z",
-    "score": 59.3,
-    "gate": true,
-    "gt": 75.34328358208955,
-    "smart": "5/5",
-    "reserve": 600908.2667,
-    "vol24h": 115170.830033878,
-    "buys6h": 60,
-    "sells6h": 355
-   },
-   {
-    "at": "2026-12-27T11:06:09.926Z",
-    "score": 59.5,
-    "gate": true,
-    "gt": 75.34328358208955,
-    "smart": "5/5",
-    "reserve": 600535.4858,
-    "vol24h": 115928.10636538,
-    "buys6h": 62,
-    "sells6h": 349
-   },
-   {
-    "at": "2026-12-27T12:07:14.647Z",
-    "score": 59.8,
-    "gate": true,
-    "gt": 75.34328358208955,
-    "smart": "5/5",
-    "reserve": 599007.0403,
-    "vol24h": 117829.818360567,
-    "buys6h": 70,
-    "sells6h": 351
-   },
-   {
-    "at": "2026-12-27T13:08:13.288Z",
-    "score": 60.6,
-    "gate": true,
-    "gt": 75.34328358208955,
-    "smart": "5/5",
-    "reserve": 603230.9814,
-    "vol24h": 134884.4593392,
-    "buys6h": 80,
-    "sells6h": 331
-   }
-  ]
- },
+ "timelines": {},
  "source": "archived from the same traced Coingecko API calls as the live scan"
 }
