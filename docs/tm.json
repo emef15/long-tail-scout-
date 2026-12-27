@@ -1,12 +1,41 @@
 {
  "scans_archived": 42,
  "movers": {
-  "movers": [],
+  "movers": [
+   {
+    "pool": "bsc_0xcae886b60c98be40c3fde920c7e02fc693718451",
+    "name": "XDragon / 羊爱善狼 0.3%",
+    "score": 59,
+    "gate": true,
+    "gt": 75.34328358208955,
+    "smart": "5/5",
+    "reserve": 601537.1478,
+    "vol24h": 116069.467433207,
+    "buys6h": 52,
+    "sells6h": 363,
+    "delta": null,
+    "note": "new in latest scan"
+   }
+  ],
   "compared": [
-   "2026-12-27T06:01:04.339Z",
-   "2026-12-27T07:02:04.383Z"
+   "2026-12-27T07:02:04.383Z",
+   "2026-12-27T08:03:10.025Z"
   ]
  },
- "timelines": {},
+ "timelines": {
+  "bsc_0xcae886b60c98be40c3fde920c7e02fc693718451": [
+   {
+    "at": "2026-12-27T08:03:10.025Z",
+    "score": 59,
+    "gate": true,
+    "gt": 75.34328358208955,
+    "smart": "5/5",
+    "reserve": 601537.1478,
+    "vol24h": 116069.467433207,
+    "buys6h": 52,
+    "sells6h": 363
+   }
+  ]
+ },
  "source": "archived from the same traced Coingecko API calls as the live scan"
 }
