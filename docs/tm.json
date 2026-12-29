@@ -1,12 +1,41 @@
 {
  "scans_archived": 42,
  "movers": {
-  "movers": [],
+  "movers": [
+   {
+    "pool": "bsc_0xc839e8af7a43bf4b44fd8bdf3cba9dc972d16404",
+    "name": "HAVANA / USDT 0.01%",
+    "score": 69.4,
+    "gate": true,
+    "gt": 80.11940298507463,
+    "smart": "5/5",
+    "reserve": 1313919.7619,
+    "vol24h": 268818.926866749,
+    "buys6h": 306,
+    "sells6h": 247,
+    "delta": null,
+    "note": "new in latest scan"
+   }
+  ],
   "compared": [
-   "2026-12-29T19:01:04.468Z",
-   "2026-12-29T20:02:04.136Z"
+   "2026-12-29T20:02:04.136Z",
+   "2026-12-29T21:03:09.659Z"
   ]
  },
- "timelines": {},
+ "timelines": {
+  "bsc_0xc839e8af7a43bf4b44fd8bdf3cba9dc972d16404": [
+   {
+    "at": "2026-12-29T21:03:09.659Z",
+    "score": 69.4,
+    "gate": true,
+    "gt": 80.11940298507463,
+    "smart": "5/5",
+    "reserve": 1313919.7619,
+    "vol24h": 268818.926866749,
+    "buys6h": 306,
+    "sells6h": 247
+   }
+  ]
+ },
  "source": "archived from the same traced Coingecko API calls as the live scan"
 }
