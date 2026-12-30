@@ -5,25 +5,52 @@
    {
     "pool": "bsc_0xc839e8af7a43bf4b44fd8bdf3cba9dc972d16404",
     "name": "HAVANA / USDT 0.01%",
-    "score": 66.9,
+    "score": 66.7,
     "gate": true,
     "gt": 75.34328358208955,
     "smart": "5/5",
-    "reserve": 924148.7682,
-    "vol24h": 154452.555997575,
+    "reserve": 921304.2473,
+    "vol24h": 137003.835542913,
     "buys6h": 2,
     "sells6h": 2,
-    "delta": -4,
-    "prevScore": 70.9,
+    "delta": -0.2,
+    "prevScore": 66.9,
     "note": ""
+   },
+   {
+    "pool": "bsc_0xd86426bb0f93f06c5c9e64d0343cdc49704a7b68",
+    "name": "善绵绵 / WBNB",
+    "score": 73.3,
+    "gate": true,
+    "gt": 75.82089552238806,
+    "smart": "5/5",
+    "reserve": 101524.7051,
+    "vol24h": 3260933.48855424,
+    "buys6h": 1052,
+    "sells6h": 1524,
+    "delta": null,
+    "note": "new in latest scan"
    }
   ],
   "compared": [
-   "2026-12-30T13:19:09.591Z",
-   "2026-12-30T14:20:10.072Z"
+   "2026-12-30T14:20:10.072Z",
+   "2026-12-30T15:21:17.044Z"
   ]
  },
  "timelines": {
+  "bsc_0xd86426bb0f93f06c5c9e64d0343cdc49704a7b68": [
+   {
+    "at": "2026-12-30T15:21:17.044Z",
+    "score": 73.3,
+    "gate": true,
+    "gt": 75.82089552238806,
+    "smart": "5/5",
+    "reserve": 101524.7051,
+    "vol24h": 3260933.48855424,
+    "buys6h": 1052,
+    "sells6h": 1524
+   }
+  ],
   "bsc_0xc839e8af7a43bf4b44fd8bdf3cba9dc972d16404": [
    {
     "at": "2026-12-29T21:03:09.659Z",
@@ -220,6 +247,17 @@
     "smart": "5/5",
     "reserve": 924148.7682,
     "vol24h": 154452.555997575,
+    "buys6h": 2,
+    "sells6h": 2
+   },
+   {
+    "at": "2026-12-30T15:21:17.044Z",
+    "score": 66.7,
+    "gate": true,
+    "gt": 75.34328358208955,
+    "smart": "5/5",
+    "reserve": 921304.2473,
+    "vol24h": 137003.835542913,
     "buys6h": 2,
     "sells6h": 2
    }
