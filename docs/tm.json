@@ -1,12 +1,41 @@
 {
  "scans_archived": 42,
  "movers": {
-  "movers": [],
+  "movers": [
+   {
+    "pool": "solana_7HkaNWyFaPGkQtXduPE57RNnVqYrSDLLWJspD4K2BxSW",
+    "name": "FCR / SOL",
+    "score": 60.2,
+    "gate": true,
+    "gt": 86.49350649350649,
+    "smart": "0/5",
+    "reserve": 1244355.5371,
+    "vol24h": 157535.307706552,
+    "buys6h": 7919,
+    "sells6h": 753,
+    "delta": null,
+    "note": "new in latest scan"
+   }
+  ],
   "compared": [
-   "2026-12-31T23:53:04.283Z",
-   "2027-01-01T00:54:04.273Z"
+   "2027-01-01T00:54:04.273Z",
+   "2027-01-01T01:55:24.362Z"
   ]
  },
- "timelines": {},
+ "timelines": {
+  "solana_7HkaNWyFaPGkQtXduPE57RNnVqYrSDLLWJspD4K2BxSW": [
+   {
+    "at": "2027-01-01T01:55:24.362Z",
+    "score": 60.2,
+    "gate": true,
+    "gt": 86.49350649350649,
+    "smart": "0/5",
+    "reserve": 1244355.5371,
+    "vol24h": 157535.307706552,
+    "buys6h": 7919,
+    "sells6h": 753
+   }
+  ]
+ },
  "source": "archived from the same traced Coingecko API calls as the live scan"
 }
